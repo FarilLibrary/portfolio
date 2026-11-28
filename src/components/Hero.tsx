@@ -20,11 +20,9 @@ const cards = [
   { label: "UI/UX Design", image: "/mockups/angkringanku-showcase.png", variant: 2, pos: "left-[30%] top-[68%]" },
 ] as const;
 
-/* ---------- Pengaturan animasi latar ---------- */
 const SPEED = 0.68; 
 const PARALLAX = true; 
 
-/* ---------- Partikel latar ---------- */
 function mulberry32(seed: number) {
   return function () {
     seed |= 0;
@@ -35,29 +33,16 @@ function mulberry32(seed: number) {
   };
 }
 const rnd = mulberry32(11);
-const PARTICLE_COUNT = 50; 
+const PARTICLE_COUNT = 50;
 const particleColors = ["bg-white", "bg-slate-300", "bg-sky-300", "bg-blue-200"];
-const particles = Array.from({ length: PARTICLE_COUNT }, (_, i) => {
-  // Setengah titik disebar di pinggir layar (area di luar card), sisanya acak
-  const band = i % 4;
-  let left = rnd() * 100;
-  let top = rnd() * 100;
-  if (i % 2 === 0) {
-    if (band === 0) top = rnd() * 16; // pita atas
-    if (band === 1) top = 84 + rnd() * 16; // pita bawah
-    if (band === 2) left = rnd() * 9; // pita kiri
-    if (band === 3) left = 91 + rnd() * 9; // pita kanan
-  }
-  return {
-    left: +left.toFixed(2),
-    top: +top.toFixed(2),
-    size: +(2 + rnd() * 4).toFixed(1),
-    opacity: +(0.2 + rnd() * 0.35).toFixed(2),
-    color: particleColors[i % particleColors.length],
-  };
-});
+const particles = Array.from({ length: PARTICLE_COUNT }, (_, i) => ({
+  left: +(rnd() * 100).toFixed(2),
+  top: +(rnd() * 100).toFixed(2),
+  size: +(2 + rnd() * 4).toFixed(1),
+  opacity: +(0.2 + rnd() * 0.35).toFixed(2),
+  color: particleColors[i % particleColors.length],
+}));
 
-// Glass bubble transparan (5 buah)
 const bubbles = [
   { left: "3%", top: "16%", size: 96 },
   { left: "91%", top: "10%", size: 64 },
@@ -74,14 +59,23 @@ const MESH_BG =
   "radial-gradient(at 8% 85%, #2b3442 0px, transparent 50%)," +
   "radial-gradient(at 50% 50%, #1d2740 0px, transparent 60%)";
 
-/* ---------- Nama: fade in + slide up per kata, dua nada ---------- */
+// Sudut frame foto: 4 siku putih transparan
+const brackets = [
+  "origin-top-left -left-3 -top-3 rounded-tl-xl border-l-2 border-t-2",
+  "origin-top-right -right-3 -top-3 rounded-tr-xl border-r-2 border-t-2",
+  "origin-bottom-left -bottom-3 -left-3 rounded-bl-xl border-b-2 border-l-2",
+  "origin-bottom-right -bottom-3 -right-3 rounded-br-xl border-b-2 border-r-2",
+];
+
+/* ---------- Nama: fade in + slide up per kata ---------- */
 function Name({ text }: { text: string }) {
   return (
     <>
       {text.split(" ").map((w, i) => (
         <span
           key={i}
-          className="name-word mr-[0.25em] inline-block text-ink last:mr-0"
+          // Mau kata kedua lebih redup? ganti "text-white" jadi: i === 0 ? "text-white" : "text-white/60"
+          className="name-word mr-[0.25em] inline-block text-white last:mr-0"
         >
           {w}
         </span>
@@ -123,7 +117,7 @@ function Typewriter({ text, active }: { text: string; active: boolean }) {
         <span className="absolute left-0 top-0 whitespace-nowrap">
           {text.slice(0, n)}
           {n > 0 && (
-            <span className="ml-0.5 inline-block h-[1em] w-px translate-y-[0.15em] bg-ink motion-safe:animate-pulse" />
+            <span className="ml-0.5 inline-block h-[1em] w-px translate-y-[0.15em] bg-white motion-safe:animate-pulse" />
           )}
         </span>
       </span>
@@ -136,30 +130,31 @@ function Placeholder({ variant }: { variant: number }) {
   if (variant === 0) {
     return (
       <div className="flex h-full flex-col gap-1.5 p-3">
-        <span className="h-1.5 w-1/2 rounded-full bg-black/10" />
-        <span className="h-1.5 w-4/5 rounded-full bg-black/[0.07]" />
-        <span className="mt-auto h-4 w-2/5 rounded-md bg-black/15" />
+        <span className="h-1.5 w-1/2 rounded-full bg-white/25" />
+        <span className="h-1.5 w-4/5 rounded-full bg-white/15" />
+        <span className="mt-auto h-4 w-2/5 rounded-md bg-white/30" />
       </div>
     );
   }
   if (variant === 1) {
     return (
       <div className="flex h-full gap-1.5 p-3">
-        <span className="w-1/4 rounded-md bg-black/10" />
-        <span className="flex-1 rounded-md bg-black/[0.07]" />
+        <span className="w-1/4 rounded-md bg-white/25" />
+        <span className="flex-1 rounded-md bg-white/15" />
       </div>
     );
   }
   return (
     <div className="grid h-full grid-cols-2 gap-1.5 p-3">
-      <span className="rounded-md bg-black/10" />
-      <span className="rounded-md bg-black/[0.07]" />
-      <span className="rounded-md bg-black/[0.07]" />
-      <span className="rounded-md bg-black/10" />
+      <span className="rounded-md bg-white/25" />
+      <span className="rounded-md bg-white/15" />
+      <span className="rounded-md bg-white/15" />
+      <span className="rounded-md bg-white/25" />
     </div>
   );
 }
 
+/* ---------- Kartu mockup bergaya glass ---------- */
 function MockupCard({
   label,
   image,
@@ -171,8 +166,8 @@ function MockupCard({
 }) {
   return (
     <div className="mock-card group w-full">
-    <div className="rounded-xl border-2 border-[#2f343b]/70 bg-white p-1.5 shadow-[0_8px_24px_rgba(0,0,0,0.07)]">
-        <div className="relative aspect-[16/10] overflow-hidden rounded-lg bg-card">
+      <div className="rounded-xl border border-white/25 bg-white/10 p-1.5 shadow-[0_10px_28px_rgba(0,0,0,0.35)] backdrop-blur-md transition-all duration-300 group-hover:-translate-y-1 group-hover:border-white/40 group-hover:shadow-[0_18px_36px_rgba(0,0,0,0.45)]">
+        <div className="relative aspect-[16/10] overflow-hidden rounded-lg bg-white/10">
           {image ? (
             <Image
               src={image}
@@ -186,7 +181,7 @@ function MockupCard({
           )}
         </div>
       </div>
-      <p className="mx-auto mt-2 w-fit rounded-lg border border-line bg-white px-3 py-1.5 text-[12px] font-medium text-ink shadow-[0_4px_12px_rgba(0,0,0,0.05)]">
+      <p className="mx-auto mt-2 w-fit rounded-lg border border-white/25 bg-white/10 px-3 py-1.5 text-[12px] font-medium text-white backdrop-blur-md">
         {label}
       </p>
     </div>
@@ -215,7 +210,7 @@ export default function Hero() {
           duration: 0.8,
           ease: "power3.out",
           stagger: 0.1,
-          delay: 1.5,
+          delay: 2.2,
         }
       );
 
@@ -258,8 +253,6 @@ export default function Hero() {
         );
 
       /* ================= Animasi latar ================= */
-      // Arah, durasi, dan jenis easing diacak per elemen; titik awal siklus
-      // juga diacak supaya tidak ada elemen yang bergerak serempak.
       const sign = () => (Math.random() < 0.5 ? -1 : 1);
       const dur = (a: number, b: number) => gsap.utils.random(a, b) * SPEED;
       const eases = ["sine.inOut", "power1.inOut", "power2.inOut"];
@@ -272,7 +265,6 @@ export default function Hero() {
         tw.progress(gsap.utils.random(0, 1));
       };
 
-      // Orb besar: mengambang diagonal (arah acak)
       gsap.utils.toArray<HTMLElement>(".orb-lg").forEach((el) => {
         desync(
           gsap.to(el, {
@@ -285,7 +277,6 @@ export default function Hero() {
         );
       });
 
-      // Orb kecil: naik turun
       gsap.utils.toArray<HTMLElement>(".orb-sm").forEach((el) => {
         desync(
           gsap.to(el, {
@@ -297,7 +288,6 @@ export default function Hero() {
         );
       });
 
-      // Partikel: drift ke berbagai arah + kedip opacity
       gsap.utils.toArray<HTMLElement>(".particle").forEach((el) => {
         desync(
           gsap.to(el, {
@@ -316,7 +306,6 @@ export default function Hero() {
         );
       });
 
-      // Glass bubble: floating + rotate
       gsap.utils.toArray<HTMLElement>(".bubble").forEach((el) => {
         desync(
           gsap.to(el, {
@@ -329,11 +318,11 @@ export default function Hero() {
         );
       });
 
-      // Glow pulse di belakang hero card
+      // Glow pulse di belakang foto
       desync(
         gsap.to(".halo", {
           opacity: 0.95,
-          scale: 1.04,
+          scale: 1.06,
           duration: gsap.utils.random(3.2, 4.4),
           ease: "sine.inOut",
           yoyo: true,
@@ -348,12 +337,13 @@ export default function Hero() {
         section &&
         window.matchMedia("(hover: hover) and (pointer: fine)").matches
       ) {
-        // depth: latar bergerak berlawanan arah kursor, card sedikit searah
+        // depth positif = latar bergerak berlawanan kursor; negatif = searah
         const layers = [
           { sel: ".parallax-orbs", depth: 25 },
           { sel: ".parallax-particles", depth: 40 },
           { sel: ".parallax-bubbles", depth: 60 },
-          { sel: ".parallax-card", depth: -6 },
+          { sel: ".parallax-photo", depth: -10 },
+          { sel: ".parallax-cards", depth: -16 },
         ]
           .map(({ sel, depth }) => {
             const el = section.querySelector<HTMLElement>(sel);
@@ -390,7 +380,7 @@ export default function Hero() {
         };
       }
 
-      /* ================= Kartu project melayang ================= */
+      /* ================= Kartu mockup melayang ================= */
       if (window.matchMedia("(hover: hover) and (min-width: 1024px)").matches) {
         gsap.utils.toArray<HTMLElement>(".card-float").forEach((el) => {
           gsap.to(el, {
@@ -418,12 +408,11 @@ export default function Hero() {
       className="relative flex min-h-screen items-center overflow-hidden px-4 pb-16 pt-28 sm:px-8 lg:px-12"
       style={{ backgroundColor: "#0A1020", backgroundImage: MESH_BG }}
     >
-      {/* ===== Latar: Midnight Blue + Slate + Charcoal (di luar card) ===== */}
+      {/* ===== Latar: Midnight Blue + Slate + Charcoal ===== */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0"
       >
-        {/* Orb (6): 2 besar melayang diagonal, 4 kecil naik turun */}
         <div className="parallax-orbs absolute inset-0">
           <div className="orb-lg absolute -left-32 -top-24 h-[34rem] w-[34rem] rounded-full bg-linear-to-br from-blue-700/40 to-indigo-900/30 blur-3xl" />
           <div className="orb-lg absolute -bottom-40 -right-32 h-[38rem] w-[38rem] rounded-full bg-linear-to-br from-slate-500/35 to-slate-700/30 blur-3xl" />
@@ -433,7 +422,6 @@ export default function Hero() {
           <div className="orb-sm absolute bottom-[26%] right-[3%] h-44 w-44 rounded-full bg-linear-to-br from-indigo-500/35 to-blue-800/25 blur-2xl" />
         </div>
 
-        {/* Glass bubble (5) */}
         <div className="parallax-bubbles absolute inset-0">
           {bubbles.map((b, i) => (
             <span
@@ -451,7 +439,6 @@ export default function Hero() {
           ))}
         </div>
 
-        {/* Titik-titik kecil (50) */}
         <div className="parallax-particles absolute inset-0">
           {particles.map((p, i) => (
             <span
@@ -469,163 +456,154 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* ===== Seluruh hero dibungkus satu card putih bersih ===== */}
-      <div className="parallax-card relative z-10 mx-auto w-full max-w-7xl">
-        {/* Glow pulse di belakang card */}
-        <div
-          aria-hidden="true"
-          className="halo pointer-events-none absolute -inset-4 -z-10 rounded-[44px] bg-linear-to-r from-sky-400/50 via-blue-500/40 to-slate-300/50 blur-3xl"
-          style={{ opacity: 0.5 }}
-        />
+      {/* ===== Konten langsung di atas latar (tanpa card) ===== */}
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-10 lg:grid-cols-[1.4fr_0.8fr_320px] lg:gap-6">
+        {/* Teks */}
+        <div className="order-2 lg:order-1">
+          <span className="status-badge inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-[12.5px] text-white backdrop-blur-md">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full rounded-full bg-green-400/60 motion-safe:animate-ping" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-green-400" />
+            </span>
+            {t.status}
+          </span>
 
-      <div className="relative overflow-hidden rounded-[30px] border border-white/20 bg-white px-6 py-10 shadow-[0_30px_80px_rgba(0,0,0,0.4)] outline outline-1 outline-offset-8 outline-white/30 md:px-10 md:py-12 lg:px-14 lg:py-14">          {/* Corner brackets charcoal di empat sudut */}
-          <span
-            aria-hidden="true"
-            className="corner-bracket pointer-events-none absolute left-4 top-4 h-6 w-6 origin-top-left rounded-tl-lg border-l-2 border-t-2 border-[#2f343b]"
-          />
-          <span
-            aria-hidden="true"
-            className="corner-bracket pointer-events-none absolute right-4 top-4 h-6 w-6 origin-top-right rounded-tr-lg border-r-2 border-t-2 border-[#2f343b]"
-          />
-          <span
-            aria-hidden="true"
-            className="corner-bracket pointer-events-none absolute bottom-4 left-4 h-6 w-6 origin-bottom-left rounded-bl-lg border-b-2 border-l-2 border-[#2f343b]"
-          />
-          <span
-            aria-hidden="true"
-            className="corner-bracket pointer-events-none absolute bottom-4 right-4 h-6 w-6 origin-bottom-right rounded-br-lg border-b-2 border-r-2 border-[#2f343b]"
-          />
+          <h1 className="mt-5 whitespace-nowrap font-display text-[clamp(2.25rem,4.8vw,4.5rem)] font-bold leading-[1.02] tracking-tight">
+            <Name text={t.name} />
+          </h1>
 
-          {/* Konten */}
-          <div className="relative z-10 grid items-center gap-10 lg:grid-cols-[1.5fr_0.8fr_300px] lg:gap-6">
-            {/* Teks */}
-            <div className="order-2 lg:order-1">
-              <span className="status-badge inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-1.5 text-[12.5px] text-ink shadow-[0_4px_14px_rgba(0,0,0,0.05)]">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full rounded-full bg-green-500/60 motion-safe:animate-ping" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
-                </span>
-                {t.status}
-              </span>
+          {/* Peran: garis + mesin ketik */}
+          <div className="mt-5 flex items-center gap-3">
+            <span className="role-line h-px w-9 origin-left bg-white" />
+            <p className="text-[12px] font-medium uppercase tracking-[0.22em] text-white/85">
+              <Typewriter text={t.role} active={ready} />
+            </p>
+          </div>
 
-              <h1 className="mt-5 whitespace-nowrap font-display text-[clamp(2.25rem,4vw,3.9rem)] font-bold leading-[1.02] tracking-tight">
-                <Name text={t.name} />
-              </h1>
+          <p className="fade-up mt-5 max-w-md font-body text-[16px] leading-relaxed text-white/70">
+            {t.subtitle}
+          </p>
 
-              {/* Peran: garis + mesin ketik */}
-              <div className="mt-5 flex items-center gap-3">
-                <span className="role-line h-px w-9 origin-left bg-ink" />
-                <p className="text-[12px] font-medium uppercase tracking-[0.22em] text-ink">
-                  <Typewriter text={t.role} active={ready} />
-                </p>
-              </div>
-
-              <p className="fade-up mt-5 max-w-md font-body text-[16px] leading-relaxed text-muted">
-                {t.subtitle}
-              </p>
-
-              {/* Tombol: hover lift + shadow */}
-              <div className="fade-up mt-8 flex flex-wrap gap-3">
-                <a
-                  href="#projects"
-                  className="rounded-full bg-ink px-6 py-3 text-[15px] font-medium text-bg shadow-[0_4px_12px_rgba(0,0,0,0.12)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_28px_rgba(0,0,0,0.22)] active:translate-y-0 motion-reduce:transform-none motion-reduce:transition-none"
-                >
-                  {t.ctaProjects}
-                </a>
-                <a
-                  href={CV_HREF}
-                  download
-                  className="rounded-full border border-line bg-card px-6 py-3 text-[15px] font-medium text-ink transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-[0_12px_24px_rgba(0,0,0,0.10)] active:translate-y-0 motion-reduce:transform-none motion-reduce:transition-none"
-                >
-                  {t.ctaCv}
-                </a>
-              </div>
-
-              {/* Sosial: scale saat hover */}
-              <div className="fade-up mt-8 flex flex-wrap items-center gap-2">
-                <a
-                  href={`mailto:${EMAIL}`}
-                  className="rounded-full border border-line bg-white px-4 py-2 text-[13px] text-ink shadow-[0_4px_14px_rgba(0,0,0,0.05)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_18px_rgba(0,0,0,0.10)] motion-reduce:transform-none"
-                >
-                  {EMAIL}
-                </a>
-                {[
-                  { href: `mailto:${EMAIL}`, label: "Email", Icon: FaEnvelope },
-                  { href: GITHUB, label: "GitHub", Icon: FaGithub },
-                  { href: LINKEDIN, label: "LinkedIn", Icon: FaLinkedinIn },
-                ].map(({ href, label, Icon }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    aria-label={label}
-                    target={href.startsWith("http") ? "_blank" : undefined}
-                    rel="noopener noreferrer"
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-ink transition-all duration-300 hover:scale-125 hover:bg-ink hover:text-bg hover:shadow-[0_8px_18px_rgba(0,0,0,0.18)] active:scale-95 motion-reduce:transform-none"
-                  >
-                    <Icon size={15} aria-hidden="true" />
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            {/* Kartu mockup: melayang di desktop (tengah) */}
-            <div
-              className="relative order-3 hidden h-[440px] lg:order-2 lg:block"
-              role="list"
-              aria-label={t.toolsLabel}
+          {/* Tombol: hover lift + shadow */}
+          <div className="fade-up mt-8 flex flex-wrap gap-3">
+            <a
+              href="#portfolio"
+              className="rounded-full bg-white px-6 py-3 text-[15px] font-medium text-[#0A1020] shadow-[0_8px_24px_rgba(0,0,0,0.3)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(125,211,252,0.3)] active:translate-y-0 motion-reduce:transform-none motion-reduce:transition-none"
             >
-              {cards.map((c) => (
-                <div
-                  key={c.label}
-                  role="listitem"
-                  className={`card-float absolute w-[150px] ${c.pos}`}
-                >
-                  <MockupCard label={c.label} image={c.image} variant={c.variant} />
-                </div>
-              ))}
-            </div>
+              {t.ctaProjects}
+            </a>
+            <a
+              href={CV_HREF}
+              download
+              className="rounded-full border border-white/30 bg-white/10 px-6 py-3 text-[15px] font-medium text-white backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:bg-white/20 hover:shadow-[0_12px_28px_rgba(0,0,0,0.3)] active:translate-y-0 motion-reduce:transform-none motion-reduce:transition-none"
+            >
+              {t.ctaCv}
+            </a>
+          </div>
 
-            {/* Foto (kanan di desktop, paling atas di HP) */}
+          {/* Sosial: scale saat hover */}
+          <div className="fade-up mt-8 flex flex-wrap items-center gap-2">
+            <a
+              href={`mailto:${EMAIL}`}
+              className="rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[13px] text-white backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/20 motion-reduce:transform-none"
+            >
+              {EMAIL}
+            </a>
+            {[
+              { href: `mailto:${EMAIL}`, label: "Email", Icon: FaEnvelope },
+              { href: GITHUB, label: "GitHub", Icon: FaGithub },
+              { href: LINKEDIN, label: "LinkedIn", Icon: FaLinkedinIn },
+            ].map(({ href, label, Icon }) => (
+              <a
+                key={label}
+                href={href}
+                aria-label={label}
+                target={href.startsWith("http") ? "_blank" : undefined}
+                rel="noopener noreferrer"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition-all duration-300 hover:scale-125 hover:bg-white hover:text-[#0A1020] active:scale-95 motion-reduce:transform-none"
+              >
+                <Icon size={15} aria-hidden="true" />
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {/* Kartu mockup glass: melayang di desktop (tengah) */}
+        <div className="parallax-cards order-3 hidden lg:order-2 lg:block">
+          <div
+            className="relative h-[440px]"
+            role="list"
+            aria-label={t.toolsLabel}
+          >
+            {cards.map((c) => (
+              <div
+                key={c.label}
+                role="listitem"
+                className={`card-float absolute w-[150px] ${c.pos}`}
+              >
+                <MockupCard label={c.label} image={c.image} variant={c.variant} />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Foto dengan frame, bracket, dan glow (kanan di desktop, atas di HP) */}
+        <div className="parallax-photo order-1 mx-auto w-full max-w-[320px] lg:order-3">
+          <div className="relative">
+            {/* Glow pulse di belakang foto */}
+            <div
+              aria-hidden="true"
+              className="halo pointer-events-none absolute -inset-6 -z-10 rounded-[44px] bg-linear-to-br from-sky-400/50 via-blue-500/40 to-slate-300/40 blur-3xl"
+              style={{ opacity: 0.5 }}
+            />
+
             {PHOTO_STYLE === "cutout" ? (
-              <div className="hero-img relative order-1 mx-auto aspect-[4/5] w-full max-w-[300px] lg:order-3">
-                <div className="absolute left-1/2 top-[8%] aspect-square w-[92%] -translate-x-1/2 rounded-full bg-card" />
+              <div className="hero-img relative aspect-[4/5] w-full">
+                <div className="absolute left-1/2 top-[8%] aspect-square w-[92%] -translate-x-1/2 rounded-full bg-white/10 backdrop-blur-sm" />
                 <Image
                   src={PROFILE_SRC}
                   alt="Foto profil Faril"
                   fill
                   priority
-                  sizes="(min-width: 1024px) 300px, 80vw"
+                  sizes="(min-width: 1024px) 320px, 80vw"
                   className="object-contain object-bottom"
                 />
               </div>
             ) : (
-              <div className="hero-img relative order-1 mx-auto aspect-[4/5] w-full max-w-[300px] 
-              overflow-hidden rounded-3xl border border-line bg-card shadow-[0_16px_40px_rgba(0,0,0,0.12)] 
-              outline outline-2 outline-offset-8 outline-[#2f343b]/40 transition-[outline-offset] 
-              duration-300 hover:outline-offset-4 lg:order-3">                <Image
+              <div className="hero-img relative aspect-[4/5] w-full overflow-hidden rounded-3xl border border-white/25 bg-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.5)]">
+                <Image
                   src={PROFILE_SRC}
                   alt="Foto profil Faril"
                   fill
                   priority
-                  sizes="(min-width: 1024px) 300px, 80vw"
+                  sizes="(min-width: 1024px) 320px, 80vw"
                   className="object-cover"
                 />
               </div>
             )}
 
-            {/* Kartu mockup: tiga kolom di HP/tablet */}
-            <div
-              className="order-3 grid grid-cols-3 gap-3 lg:hidden"
-              role="list"
-              aria-label={t.toolsLabel}
-            >
-              {cards.map((c) => (
-                <div key={c.label} role="listitem">
-                  <MockupCard label={c.label} image={c.image} variant={c.variant} />
-                </div>
-              ))}
-            </div>
+            {/* Corner bracket di sekeliling frame foto */}
+            {brackets.map((c) => (
+              <span
+                key={c}
+                aria-hidden="true"
+                className={`corner-bracket pointer-events-none absolute h-7 w-7 border-white/70 ${c}`}
+              />
+            ))}
           </div>
+        </div>
+
+        {/* Kartu mockup: tiga kolom di HP/tablet */}
+        <div
+          className="order-3 grid grid-cols-3 gap-3 lg:hidden"
+          role="list"
+          aria-label={t.toolsLabel}
+        >
+          {cards.map((c) => (
+            <div key={c.label} role="listitem">
+              <MockupCard label={c.label} image={c.image} variant={c.variant} />
+            </div>
+          ))}
         </div>
       </div>
     </section>

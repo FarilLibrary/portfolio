@@ -30,21 +30,6 @@ function Shell({
 
 const chip = "rounded-full border border-line bg-bg px-3 py-1 font-body text-[13px] text-ink";
 
-export function About() {
-  const { lang } = useLang();
-  return (
-    <Shell id="about" title={dict[lang].sections.about}>
-      <div className="max-w-2xl space-y-5">
-        {about.paragraphs.map((p, i) => (
-          <Reveal key={i} delay={i * 0.1}>
-            <p className="font-body text-[17px] leading-relaxed text-muted">{p[lang]}</p>
-          </Reveal>
-        ))}
-      </div>
-    </Shell>
-  );
-}
-
 export function Experience() {
   const { lang } = useLang();
   return (

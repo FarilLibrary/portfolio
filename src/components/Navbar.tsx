@@ -7,9 +7,8 @@ import gsap from "gsap";
 
 const links = [
   { href: "/#about", key: "about" },
-  { href: "/#projects", key: "projects" },
-  { href: "/#experience", key: "experience" },
-  { href: "/#skills", key: "skills" },
+  { href: "/#journey", key: "journey" },
+  { href: "/#portfolio", key: "portfolio" },
   { href: "/#contact", key: "contact" },
 ] as const;
 

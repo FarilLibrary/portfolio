@@ -5,15 +5,25 @@ type L = Record<Lang, string>;
 export const about: { paragraphs: L[] } = {
   paragraphs: [
     {
-      en: "Informatics graduate with internship experience as a Web Developer, building web and mobile applications. Comfortable with Laravel, React, Flutter, and databases to deliver solutions that fit user needs.",
-      id: "Lulusan Teknik Informatika dengan pengalaman magang sebagai Web Developer dan mengembangkan berbagai proyek aplikasi web serta mobile. Terbiasa menggunakan Laravel, React, Flutter, dan basis data untuk membangun solusi sesuai kebutuhan pengguna.",
+      en: " I'm an Informatics Engineering graduate from Universitas 17 Agustus 1945 Surabaya with a huge curiosity about technology. Even though I've completed my academic journey, my learning journey in tech is far from over.",
+      id: "Aku lulusan Teknik Informatika dari Universitas 17 Agustus 1945 Surabaya yang punya rasa penasaran besar terhadap dunia teknologi. Meskipun sudah menyelesaikan pendidikan, perjalanan belajarku di dunia teknologi masih terus berjalan.",
     },
     {
-      en: "I work well in a team, adapt quickly to new technology, and handle challenges and pressure well. I'm interested in building applications that are functional, easy to use, and sustainable.",
-      id: "Mampu bekerja sama dalam tim, beradaptasi dengan teknologi baru, serta menghadapi tantangan dan tekanan kerja dengan baik. Tertarik mengembangkan aplikasi yang fungsional, mudah digunakan, dan berkelanjutan.",
+      en: "I'm interested in exploring various fields, from web development and mobile app development to data analytics, machine learning, cybersecurity, and artificial intelligence. I believe there's always something exciting to discover in technology, and I enjoy exploring new things to expand my knowledge and skills.",
+      id: "Aku punya ketertarikan di berbagai bidang, mulai dari web development, mobile app development, data analytics, machine learning, hingga cybersecurity dan artificial intelligence. Buatku, teknologi selalu punya sesuatu yang menarik untuk dieksplorasi, dan aku senang mencoba hal-hal baru untuk memperluas pengetahuan serta kemampuanku.",
+    },
+    {
+      en: "I enjoy building things with code, whether it's developing websites and applications, working with data, or exploring how AI can open up new possibilities. I'm also always curious to experiment with different tools, frameworks, and technologies that help me grow. For me, learning doesn't stop after graduation. There's always something new to discover, challenges to take on, and ideas waiting to be brought to life.",
+      id: "Aku menikmati proses membangun sesuatu melalui kode, mulai dari mengembangkan website dan aplikasi, mengolah data, sampai mengeksplorasi bagaimana AI bisa menghadirkan berbagai kemungkinan baru. Aku juga senang bereksperimen dengan berbagai tools, framework, dan teknologi yang bisa membantuku berkembang. Bagiku, belajar bukan sesuatu yang berhenti setelah lulus. Selalu ada hal baru untuk dipelajari, tantangan untuk dihadapi, dan ide untuk diwujudkan.",
+    },
+    {
+      en: "So, this is just the beginning! Thanks for stopping by, and feel free to explore some of the projects I've been working on. Happy exploring!",
+      id: "So, this is just the beginning! Terima kasih sudah mampir, dan jangan lupa eksplorasi beberapa karya yang sudah aku buat. Happy exploring!",
     },
   ],
 };
+
+export const aboutFocus = ["Flutter", "Laravel", "React"];
 
 export const experience: { period: L; title: L; place: string; detail: L }[] = [
   {

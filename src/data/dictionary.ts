@@ -1,13 +1,13 @@
 const en = {
   nav: {
     about: "About",
-    projects: "Projects",
-    experience: "Experience",
-    skills: "Skills",
+    journey: "Journey",
+    portfolio: "Portfolio",
     contact: "Contact",
     menu: "Menu",
     close: "Close",
   },
+  
   hero: {
     status: "Open to collaborate, work & intern",
     name: "Faril Rahman",
@@ -19,6 +19,14 @@ const en = {
     ctaCv: "Download CV",
     ctaContact: "Contact",
     toolsLabel: "Selected work",
+  },
+  about: {
+    kicker: "About Me",
+    headline: "Hey, I'm Faril Rahman!",
+    photoLabels: ["Web & Mobile Developer", "Always learning", "Love to build"],
+    exploringLabel: "Currently exploring",
+    exploring: ["Web Dev", "AI / ML", "Data", "Cybersecurity"],
+    facts: ["UNTAG Surabaya, Informatics", "Surabaya, Indonesia", "Open to intern & collaborate"],
   },
   sections: {
     about: "About",
@@ -48,9 +56,8 @@ const en = {
 const id: typeof en = {
   nav: {
     about: "Tentang",
-    projects: "Proyek",
-    experience: "Pengalaman",
-    skills: "Keahlian",
+    journey: "Pengalaman",
+    portfolio: "Portofolio",
     contact: "Kontak",
     menu: "Menu",
     close: "Tutup",
@@ -67,6 +74,14 @@ const id: typeof en = {
     ctaContact: "Hubungi Saya",
     toolsLabel: "Karya pilihan",
   },
+  about: {
+  kicker: "Tentang Saya",
+  headline: "Hai, Namaku Faril Rahman!",
+  photoLabels: ["Web & Mobile Developer", "Terus belajar", "Senang membangun"],
+  exploringLabel: "Sedang dipelajari",
+  exploring: ["Web Dev", "AI / ML", "Data", "Cybersecurity"],
+  facts: ["UNTAG Surabaya, Teknik Informatika", "Surabaya, Indonesia", "Terbuka untuk magang & kolaborasi"],
+},
   sections: {
     about: "Tentang",
     projects: "Proyek",
