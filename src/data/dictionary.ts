@@ -20,14 +20,6 @@ const en = {
     ctaContact: "Contact",
     toolsLabel: "Selected work",
   },
-  about: {
-    kicker: "About Me",
-    headline: "Hey, I'm Faril Rahman!",
-    photoLabels: ["Web & Mobile Developer", "Always learning", "Love to build"],
-    exploringLabel: "Currently exploring",
-    exploring: ["Web Dev", "AI / ML", "Data", "Cybersecurity"],
-    facts: ["UNTAG Surabaya, Informatics", "Surabaya, Indonesia", "Open to intern & collaborate"],
-  },
   sections: {
     about: "About",
     projects: "Projects",
@@ -50,6 +42,34 @@ const en = {
   contact: {
     blurb:
       "Open to internships, collaborations, and interesting projects. Feel free to reach out.",
+  },
+  about: {
+    kicker: "About Me",
+    headline: "Hey, I'm Faril Rahman!",
+    photoLabels: ["Web & Mobile Developer", "Always learning", "Love to build"],
+    exploringLabel: "Currently exploring",
+    exploring: ["Web Dev", "AI / ML", "Data", "Cybersecurity"],
+    facts: ["UNTAG Surabaya, Informatics", "Surabaya, Indonesia", "Open to intern & collaborate"],
+  },
+  journey: {
+    kicker: "Journey",
+    heading: "Journey and achievements",
+    viewDetail: "View details",
+    close: "Close",
+    technologies: "Technologies",
+    gallery: "Gallery",
+    openLink: "Open link",
+    tabs: {
+      work: "Work & internships",
+      education: "Education",
+      certification: "Certifications",
+      organization: "Organizations",
+    },
+  },
+  portfolio: {
+    kicker: "Portfolio",
+    heading: "Selected work and skills",
+    tabs: { projects: "Projects", skills: "Skills" },
   },
 };
 
@@ -74,14 +94,7 @@ const id: typeof en = {
     ctaContact: "Hubungi Saya",
     toolsLabel: "Karya pilihan",
   },
-  about: {
-  kicker: "Tentang Saya",
-  headline: "Hai, Namaku Faril Rahman!",
-  photoLabels: ["Web & Mobile Developer", "Terus belajar", "Senang membangun"],
-  exploringLabel: "Sedang dipelajari",
-  exploring: ["Web Dev", "AI / ML", "Data", "Cybersecurity"],
-  facts: ["UNTAG Surabaya, Teknik Informatika", "Surabaya, Indonesia", "Terbuka untuk magang & kolaborasi"],
-},
+
   sections: {
     about: "Tentang",
     projects: "Proyek",
@@ -104,6 +117,34 @@ const id: typeof en = {
   contact: {
     blurb:
       "Terbuka untuk magang, kolaborasi, dan proyek menarik. Silakan hubungi saya.",
+  },
+  about: {
+    kicker: "Tentang Saya",
+    headline: "Hai, Namaku Faril Rahman!",
+    photoLabels: ["Web & Mobile Developer", "Terus belajar", "Senang membangun"],
+    exploringLabel: "Sedang dipelajari",
+    exploring: ["Web Dev", "AI / ML", "Data", "Cybersecurity"],
+    facts: ["UNTAG Surabaya, Teknik Informatika", "Surabaya, Indonesia", "Terbuka untuk magang & kolaborasi"],
+  },
+  journey: {
+    kicker: "Pengalaman",
+    heading: "Perjalanan dan pencapaian",
+    viewDetail: "Lihat detail",
+    close: "Tutup",
+    technologies: "Teknologi",
+    gallery: "Dokumentasi",
+    openLink: "Buka tautan",
+    tabs: {
+      work: "Kerja & magang",
+      education: "Pendidikan",
+      certification: "Sertifikasi",
+      organization: "Organisasi",
+    },
+  },
+  portfolio: {
+    kicker: "Portofolio",
+    heading: "Karya pilihan dan keahlian",
+    tabs: { projects: "Proyek", skills: "Keahlian" },
   },
 };
 
