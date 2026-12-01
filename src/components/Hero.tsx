@@ -8,9 +8,9 @@ import { useLang } from "@/lib/i18n";
 import { dict } from "@/data/dictionary";
 import { contact } from "@/data/content";
 import AuroraBackground from "./AuroraBackground";
+import ProfileCard from "./ProfileCard";
 
-const PROFILE_SRC = "/profile.jpg"; 
-const PHOTO_STYLE: "framed" | "cutout" = "framed";
+const PROFILE_SRC = "/photo-profile.png"; 
 const CV_HREF = "/cv.pdf";
 const link = (label: string) => contact.links.find((l) => l.label === label)?.href ?? "#";
 const EMAIL = contact.email;
@@ -18,9 +18,9 @@ const GITHUB = link("GitHub");
 const LINKEDIN = link("LinkedIn");
 
 const cards = [
-  { label: "Flutter Developer", image: "/mockups/github-banner.png", variant: 0, pos: "left-[34%] top-[0%]" },
+  { label: "Flutter Developer", image: "/mockups/angkringanku-showcase.png", variant: 0, pos: "left-[34%] top-[0%]" },
   { label: "Laravel Developer", image: "/mockups/fashionstore-ecommerce.png", variant: 1, pos: "left-[0%] top-[34%]" },
-  { label: "UI/UX Design", image: "/mockups/angkringanku-showcase.png", variant: 2, pos: "left-[30%] top-[68%]" },
+  { label: "Back-End & API", image: "/mockups/Back-End-&-API-Integration-Showcase.png", variant: 2, pos: "left-[30%] top-[68%]" },
 ] as const;
 
 const brackets = [
@@ -48,7 +48,9 @@ function Name({ text }: { text: string }) {
 function Typewriter({ text, active }: { text: string; active: boolean }) {
   const [n, setN] = useState(0);
   const firstRun = useRef(true);
+  const caret = useRef<HTMLSpanElement>(null);
 
+  // Mengetik
   useEffect(() => {
     if (!active) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -68,16 +70,31 @@ function Typewriter({ text, active }: { text: string; active: boolean }) {
     return () => clearTimeout(id);
   }, [text, active]);
 
+  // Kursor berkedip tegas (nyala-mati), terus berjalan setelah selesai mengetik
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const tw = gsap.fromTo(
+      caret.current,
+      { opacity: 1 },
+      { opacity: 0, duration: 0.001, repeat: -1, yoyo: true, repeatDelay: 0.55 }
+    );
+    return () => {
+      tw.kill();
+    };
+  }, []);
+
   return (
     <>
       <span className="sr-only">{text}</span>
       <span aria-hidden="true" className="relative inline-block">
+        {/* Teks penuh tak terlihat: menjaga lebar agar layout tidak bergeser */}
         <span className="invisible whitespace-nowrap">{text}</span>
         <span className="absolute left-0 top-0 whitespace-nowrap">
           {text.slice(0, n)}
-          {n > 0 && (
-            <span className="ml-0.5 inline-block h-[1em] w-px translate-y-[0.15em] bg-white motion-safe:animate-pulse" />
-          )}
+          <span
+            ref={caret}
+            className="ml-0.5 inline-block h-[1.15em] w-[2px] translate-y-[0.2em] bg-white"
+          />
         </span>
       </span>
     </>
@@ -356,30 +373,8 @@ export default function Hero() {
               style={{ opacity: 0.5 }}
             />
 
-            {PHOTO_STYLE === "cutout" ? (
-              <div className="hero-img relative aspect-[4/5] w-full">
-                <div className="absolute left-1/2 top-[8%] aspect-square w-[92%] -translate-x-1/2 rounded-full bg-white/10 backdrop-blur-sm" />
-                <Image
-                  src={PROFILE_SRC}
-                  alt="Foto profil Faril"
-                  fill
-                  priority
-                  sizes="(min-width: 1024px) 320px, 80vw"
-                  className="object-contain object-bottom"
-                />
-              </div>
-            ) : (
-              <div className="hero-img relative aspect-[4/5] w-full overflow-hidden rounded-3xl border border-white/25 bg-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.5)]">
-                <Image
-                  src={PROFILE_SRC}
-                  alt="Foto profil Faril"
-                  fill
-                  priority
-                  sizes="(min-width: 1024px) 320px, 80vw"
-                  className="object-cover"
-                />
-              </div>
-            )}
+            <ProfileCard src={PROFILE_SRC} name={t.name} role={t.role} labels={t.card} 
+            />
 
             {/* Corner bracket di sekeliling frame foto */}
             {brackets.map((c) => (

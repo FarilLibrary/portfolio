@@ -11,8 +11,8 @@ import AuroraBackground from "./AuroraBackground";
 
 // Ganti dengan 3 fotomu di public/about/ (rasio 4:5, di bawah ~200 KB per file)
 const PHOTOS = [
-  { src: "/photo1.jpg", alt: "Foto Faril 1", fit: "cover" },
-  { src: "/photo2.jpg", alt: "Foto Faril 2", fit: "contain" },
+  { src: "/Kelulusan 2.jpg", alt: "Foto Faril 1", fit: "cover" },
+  { src: "/photo_2.jpg", alt: "Foto Faril 2", fit: "contain" },
   { src: "/photo3.jpg", alt: "Foto Faril 3", fit: "cover" },
 ] as const;
 

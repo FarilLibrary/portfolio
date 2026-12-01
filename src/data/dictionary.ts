@@ -7,18 +7,24 @@ const en = {
     menu: "Menu",
     close: "Close",
   },
-  
   hero: {
-    status: "Open to collaborate, work & intern",
+    status: "Open to work & collaboration",
     name: "Faril Rahman",
-    role: "Web & Mobile Developer",
-    title: "Faril Rahman. Web & Mobile Developer.",
-    subtitle:
-      "Informatics graduate focused on Flutter, Laravel, and clean UI/UX, building apps that solve real problems.",
+    role: "Software Engginer",
+    subtitle: "Informatics Engineering graduate building web and mobile apps with Laravel, React, and Flutter, focused on back-end and API integration.",
     ctaProjects: "View Projects",
     ctaCv: "Download CV",
     ctaContact: "Contact",
     toolsLabel: "Selected work",
+    card: {
+      rotate: "Flip card",
+      birthdayLabel: "Born",
+      birthday: "October 13",
+      shioLabel: "Chinese zodiac",
+      shio: "Horse",
+      mbtiLabel: "MBTI",
+      mbti: "ISFP",
+    },
   },
   sections: {
     about: "About",
@@ -26,7 +32,7 @@ const en = {
     experience: "Experience",
     skills: "Skills",
     contact: "Contact",
-  },
+  },  
   projects: {
     seeAll: "See all",
     allProjects: "All Projects",
@@ -78,6 +84,7 @@ const en = {
   },
 };
 
+
 const id: typeof en = {
   nav: {
     about: "Tentang",
@@ -88,18 +95,24 @@ const id: typeof en = {
     close: "Tutup",
   },
   hero: {
-    status: "Terbuka untuk kolaborasi, kerja & magang",
+    status: "Terbuka untuk kerja & kolaborasi",
     name: "Faril Rahman",
-    role: "Web & Mobile Developer",
-    title: "Faril Rahman. Web & Mobile Developer.",
-    subtitle:
-      "Lulusan Teknik Informatika yang fokus pada Flutter, Laravel, dan UI/UX yang rapi, membangun aplikasi yang menyelesaikan masalah nyata.",
+    role: "Software Engineer",
+    subtitle: "Lulusan Teknik Informatika yang membangun aplikasi web dan mobile dengan Laravel, React, dan Flutter, dengan fokus pada Back-End dan integrasi API.",
     ctaProjects: "Lihat Proyek",
     ctaCv: "Unduh CV",
     ctaContact: "Hubungi Saya",
     toolsLabel: "Karya pilihan",
-  },
-
+    card: {
+      rotate: "Putar kartu",
+      birthdayLabel: "Lahir",
+      birthday: "13 Oktober",
+      shioLabel: "Shio",
+      shio: "Kuda",
+      mbtiLabel: "MBTI",
+      mbti: "INFP",
+    },
+  },  
   sections: {
     about: "Tentang",
     projects: "Proyek",
