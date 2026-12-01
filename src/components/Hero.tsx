@@ -9,6 +9,7 @@ import { dict } from "@/data/dictionary";
 import { contact } from "@/data/content";
 import AuroraBackground from "./AuroraBackground";
 import ProfileCard from "./ProfileCard";
+import { useIntroPhase } from "@/lib/intro";
 
 const PROFILE_SRC = "/photo-profile.png"; 
 const CV_HREF = "/cv.pdf";
@@ -65,7 +66,7 @@ function Typewriter({ text, active }: { text: string; active: boolean }) {
       setN(i);
       if (i < text.length) id = setTimeout(tick, 65);
     };
-    id = setTimeout(tick, firstRun.current ? 3000 : 200);
+    id = setTimeout(tick, firstRun.current ? 1500 : 200);
     firstRun.current = false;
     return () => clearTimeout(id);
   }, [text, active]);
@@ -168,9 +169,10 @@ export default function Hero() {
   const root = useRef<HTMLElement>(null);
   const { lang, ready } = useLang();
   const t = dict[lang].hero;
+  const started = useIntroPhase() !== "loading";
 
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || !started) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const ctx = gsap.context(() => {
@@ -184,12 +186,12 @@ export default function Hero() {
           duration: 0.8,
           ease: "power3.out",
           stagger: 0.1,
-          delay: 2.2,
+          delay: 1.0,
         }
       );
 
       gsap
-        .timeline({ delay: 1.5 })
+        .timeline({ delay: 0.5 })
         .fromTo(
           ".status-badge",
           { opacity: 0, y: 12 },
@@ -262,7 +264,7 @@ export default function Hero() {
     return () => {
       ctx.revert();
     };
-  }, [ready]);
+  }, [ready, started]);
 
   return (
       <section
@@ -292,8 +294,7 @@ export default function Hero() {
           <div className="mt-5 flex items-center gap-3">
             <span className="role-line h-px w-9 origin-left bg-white" />
             <p className="text-[12px] font-medium uppercase tracking-[0.22em] text-white/85">
-              <Typewriter text={t.role} active={ready} />
-            </p>
+            <Typewriter text={t.role} active={ready && started} />            </p>
           </div>
 
           <p className="fade-up mt-5 max-w-md font-body text-[16px] leading-relaxed text-white/70">

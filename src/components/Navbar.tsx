@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/lib/i18n";
 import { dict } from "@/data/dictionary";
 import gsap from "gsap";
+import { useIntroPhase } from "@/lib/intro";
 
 const links = [
   { href: "/#about", key: "about" },
@@ -21,13 +22,21 @@ export default function Navbar() {
   const [active, setActive] = useState("");
   const { lang, setLang } = useLang();
   const t = dict[lang].nav;
+  const phase = useIntroPhase();
+  const started = phase !== "loading";
 
   useEffect(() => {
-    gsap.fromTo(
-      ref.current,
-      { opacity: 0, y: -16 },
-      { opacity: 1, y: 0, duration: 0.8, ease: "power2.out", delay: 1.6 }
-    );
+    if (!started) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    gsap.to(ref.current, {
+      opacity: 1,
+      duration: reduce ? 0 : 0.6,
+      delay: reduce ? 0 : 0.55,
+      ease: "power2.out",
+    });
+  }, [started]);
+
+  useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -75,7 +84,12 @@ export default function Navbar() {
             scrolled ? "h-12" : "h-14"
           }`}
         >
-          <a href="/#home" className="font-display text-lg font-bold text-ink">
+          <a
+            id="nav-logo"
+            href="/#home"
+            className="font-display text-lg font-bold text-ink"
+            style={{ opacity: phase === "done" ? 1 : 0 }}
+          >
             Faril Portfolio
           </a>
 

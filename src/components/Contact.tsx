@@ -52,7 +52,7 @@ export default function Contact() {
   useEffect(() => {
     setYear(new Date().getFullYear());
   }, []);
-  
+
   /* ---------- Animasi masuk saat di-scroll (gaya sama dengan About) ---------- */
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -134,7 +134,7 @@ export default function Contact() {
       id="contact"
       className="relative scroll-mt-16 overflow-hidden px-4 pb-10 pt-24 sm:px-8 lg:px-12"
     >
-      <AuroraBackground variant="c" />
+      <AuroraBackground variant="c" divider/>
 
       {/* ===== Card: outline gradasi biru ke slate, isi putih ke biru muda ===== */}
       <div className="ct-card relative z-10 mx-auto max-w-3xl">

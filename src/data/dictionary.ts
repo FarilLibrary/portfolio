@@ -59,7 +59,7 @@ const en = {
     headline: "Hey, I'm Faril Rahman!",
     photoLabels: ["Always Learning", "Travelling", "Playfull"],
     exploringLabel: "Currently exploring",
-    exploring: ["Web Dev", "AI / ML", "Data", "Cybersecurity"],
+    exploring: ["Mobile Dev", "AI / ML", "Data", "Cybersecurity"],
     facts: ["UNTAG Surabaya, Informatics", "Surabaya, Indonesia", "Open to work & collaborate"],
   },
   journey: {
@@ -146,7 +146,7 @@ const id: typeof en = {
     headline: "Hai, Namaku Faril Rahman!",
     photoLabels: ["Terus Belajar", "Bepergian", "Senang bermain"],
     exploringLabel: "Sedang dipelajari",
-    exploring: ["Web Dev", "AI / ML", "Data", "Cybersecurity"],
+    exploring: ["Mobile Dev", "AI / ML", "Data", "Cybersecurity"],
     facts: ["UNTAG Surabaya, Teknik Informatika", "Surabaya, Indonesia", "Terbuka untuk kerja & kolaborasi"],
   },
   journey: {
