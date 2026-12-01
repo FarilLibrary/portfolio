@@ -1,6 +1,6 @@
 # PRD: Personal Branding Website (Portfolio)
 
-> Status: Draft v0.7 (semua section sudah bergaya Aurora) | Owner: Faril | Terakhir diperbarui: 1 Des 2026
+> Status: Draft v0.8 (Loader, kartu profil interaktif, Software Engineer) | Owner: Faril | Terakhir diperbarui: 1 Des 2026
 
 ## 1. Ringkasan
 Website portofolio satu halaman (single-page scroll) untuk memperkenalkan diri, menampilkan project, dan menghubungkan ke profil profesional (LinkedIn, GitHub, dll). Dibangun untuk **branding pribadi jangka panjang**, sekaligus mendukung lamaran magang/kerja.
@@ -149,12 +149,11 @@ Prinsip: halus dan elegan, bukan ramai/futuristik. Efek 3D tidak masuk MVP.
 
 | Elemen | Animasi | Status |
 |---|---|---|
-| Loading | Progress bar minimalis | Ada (komponen `Loader`) |
+| Loading | Hitungan 0 sampai 100 + tulisan "Faril Portfolio" yang terbang ke logo navbar | Selesai (diubah) |
 | Hero Title | ~~Split text reveal~~ → fade in + slide up per kata | Selesai (diubah) |
 | Hero Role | Typewriter + garis yang memanjang | Selesai (baru) |
 | Subtitle | Fade up | Selesai |
-| Profile Image | Fade + scale (85% ke 100%) | Selesai |
-| Navbar | Smooth fade + mengecil saat scroll | Selesai |
+| Profile Image | Kartu ID 3D yang bisa diputar (drag atau tombol) | Selesai (diubah) | Navbar | Smooth fade + mengecil saat scroll | Selesai |
 | Section | Selesai di semua section; transisi antar-section sedikit overlapping | Selesai di About Me; belum di section lain |
 | Project Card | Image clip reveal | Belum (kartu Hero memakai fade + scale) |
 | Project Hover | Subtle image zoom | Selesai di kartu Hero |
@@ -193,6 +192,12 @@ Status: di Hero, seluruh animasi masuk, latar, dan parallax mati saat `prefers-r
 - **Latar section (Update):** memakai `AuroraBackground` varian `a` (lihat 8.6); parallax mouse pada latar dihapus.
 - **Micro interaction:** tombol hover lift + shadow, ikon sosial membesar saat hover, kartu mockup melayang.
 - **Teks hero** ada di `src/data/dictionary.ts` bagian `hero` (`status`, `name`, `role`, `title`, `subtitle`, `ctaProjects`, `ctaCv`, `ctaContact`, `toolsLabel`) untuk ID dan EN.
+- **Headline peran:** "Software Engineer" (sebelumnya "Web & Mobile Developer"), supaya mencakup Back-End, web, mobile, API, dan data sesuai CV. Detail teknologi ada di subtitle.
+- **Status:** "Terbuka untuk kerja & kolaborasi" (lulusan, bukan lagi mencari magang).
+- **Kartu mockup (3):** Flutter Developer, Laravel Developer, Back-End & API (menggantikan UI/UX Design karena tidak ada di CV).
+- **Typewriter:** kursor selalu terlihat dan berkedip tegas (nyala-mati, GSAP), tetap berkedip setelah selesai mengetik; tanpa animasi saat `prefers-reduced-motion`.
+- **Mulai setelah loading:** semua animasi Hero menunggu `useIntroPhase() !== "loading"` (lihat 8.9).
+- Latar memakai `AuroraBackground` varian `a`; parallax mouse latar dihapus.
 
 ### 8.5 Implementasi terkini: About Me
 
@@ -206,6 +211,9 @@ Status: di Hero, seluruh animasi masuk, latar, dan parallax mati saat `prefers-r
 - **Dihapus dari rancangan sebelumnya:** pill teknologi dan lokasi/relokasi (`location`, `relocate`, `aboutFocus` kini tidak terpakai).
 - **Data:** `dictionary.ts` bagian `about` (`kicker`, `headline`, `photoLabels`, `exploringLabel`, `exploring`) dan `content.ts` (`about.paragraphs`, `experience`, `skills`, `contact`).
 - **Pengaturan cepat:** interval ganti foto (`setInterval` di `PhotoStack`), durasi transisi kartu, jarak blok exploring (`mt-*`, `pt-*`).
+- **Tumpukan foto interaktif:** klik kartu depan langsung ke foto berikutnya, klik kartu belakang membawanya ke depan, geser kiri/kanan (HP dan mouse), titik indikator bisa diklik; timer autoplay ter-reset setiap ganti foto; kartu depan bisa dioperasikan keyboard (Tab, Enter, Spasi).
+- **"Currently exploring" berwarna:** titik dan teks berwarna per item (Web Dev hijau, AI / ML biru, Data kuning, Cybersecurity merah); warna ditentukan berdasarkan urutan di `EXPLORING_COLORS`.
+- Paragraf rata kiri.
 
 **Perbedaan dengan rancangan awal (keputusan sadar)**
 | Rancangan awal | Yang dibuat | Alasan |
@@ -254,6 +262,24 @@ Status: di Hero, seluruh animasi masuk, latar, dan parallax mati saat `prefers-r
 - Footer: © tahun dan nama, tautan "kembali ke atas". Tahun diisi lewat `useEffect` karena `new Date()` di Client Component diblokir Next.js 16 (Cache Components) saat prerender.
 - Latar: `AuroraBackground` varian `c`.
 
+### 8.9 Loading screen dan transisi intro
+
+**`src/components/Loader.tsx`** + **`src/lib/intro.ts`**
+- Urutan: latar polos `#0A1020` (tanpa aurora) → hitungan 0 sampai 100 (±2,2 detik, melambat mendekati 100) dengan garis progres tipis → angka memudar → tulisan "Faril Portfolio" muncul di tengah → jeda ±0,7 detik → tulisan mengecil dan terbang ke posisi logo di navbar (`id="nav-logo"`, posisi diukur dengan `getBoundingClientRect`) sambil layar terbuka → Hero mulai beranimasi.
+- `intro.ts` menyimpan fase `loading` → `fly` → `done` (`useSyncExternalStore`). Hero dan Navbar membacanya lewat `useIntroPhase()`: Navbar muncul saat `fly` (logo disembunyikan sampai `done` agar tidak ganda), Hero mulai saat `fly`.
+- Hanya berjalan sekali per muat ulang halaman; dilewati saat `prefers-reduced-motion`.
+- Scroll dikunci selama loading. Jika Lenis tetap menggulir di balik layar loading, tambahkan `window.scrollTo(0, 0)` di awal fungsi `fly`.
+- Catatan teknis: Navbar tidak lagi memakai offset `y` saat muncul agar posisi logo stabil saat diukur.
+
+### 8.10 Kartu profil interaktif
+
+**`src/components/ProfileCard.tsx`** (dipakai di Hero)
+- Kartu ID 3D: sisi depan foto, sisi belakang berisi nama, peran, tanggal lahir (tanggal dan bulan saja, tanpa tahun karena situs publik), shio, dan MBTI.
+- Interaksi: drag horizontal memutar kartu (sumbu tegak) dengan inersia lalu berhenti tepat di depan atau belakang; tombol "Putar kartu" di kedua sisi untuk flip cepat dan petunjuk; scroll vertikal di HP tetap jalan (`touch-action: pan-y`).
+- Teknis: CSS 3D (`perspective`, `rotateY`, `backface-visibility`) digerakkan GSAP, tanpa Three.js. Sisi yang tersembunyi dinonaktifkan (`inert`). Saat `prefers-reduced-motion`, putaran instan.
+- Teks kartu ada di `dictionary.ts` bagian `hero.card` (ID/EN).
+- Efek lanyard/fisika ditunda ke Fase 2.
+
 ## 9. Tech Stack
 | Kebutuhan | Pilihan |
 |---|---|
@@ -301,6 +327,10 @@ Status: di Hero, seluruh animasi masuk, latar, dan parallax mati saat `prefers-r
 - [ ] Kartu mockup Hero: tetap statis (array `cards`) atau diambil dari project `Featured` di Notion?
 - [x] Transisi dari Hero (gelap) ke section berikutnya: semua section gelap dengan garis pemisah (`divider`)
 - [ ] Bagian Education/Certifications sudah ada sebagai tab di Journey: isi data (transkrip/ijazah disensor atau ringkasan teks, tanggal dan masa berlaku sertifikat) masih menunggu keputusan
+- [ ] Efek lanyard/fisika untuk kartu profil (Fase 2)
+- [ ] Label foto About berganti dengan fade
+- [ ] Penanda stabilo pada kata kunci di paragraf About (opsional)
+
 
 ## 13. Progress & Catatan Perubahan
 
@@ -315,6 +345,8 @@ Status: di Hero, seluruh animasi masuk, latar, dan parallax mati saat `prefers-r
 | Contact | Selesai | Salin email, unduh CV, tautan sosial, footer |
 | Latar bersama (AuroraBackground) | Selesai | Dipakai semua section |
 | Education & Certifications | Digabung ke Journey | Isi data (transkrip/ijazah, sertifikat) masih menunggu keputusan |
+| Loading screen | Selesai | Hitungan 0-100 → tulisan terbang ke navbar; sinkron dengan Hero dan Navbar |
+| Kartu profil (ProfileCard) | Selesai | Kartu ID 3D yang bisa di-drag dan di-flip |
 
 ### 13.2 File yang terlibat
 | File | Perubahan |
@@ -336,6 +368,13 @@ Status: di Hero, seluruh animasi masuk, latar, dan parallax mati saat `prefers-r
 | `src/components/Portfolio.tsx` | Baru: section Portofolio (Proyek + Keahlian) |
 | `src/components/Contact.tsx` | Baru: section Kontak |
 | `src/components/Hero.tsx`, `AboutMe.tsx` | Latar lama dibuang, pakai `AuroraBackground` |
+| `src/components/Loader.tsx` | Ditulis ulang (hitungan 0-100, tulisan terbang ke navbar) |
+| `src/lib/intro.ts` | Baru: fase intro (`loading`/`fly`/`done`) untuk Loader, Hero, Navbar |
+| `src/components/ProfileCard.tsx` | Baru: kartu profil 3D |
+| `src/components/PhotoStack.tsx` | Klik dan geser untuk ganti foto |
+| `src/components/Navbar.tsx` | Logo `id="nav-logo"`, muncul setelah fase `fly` |
+| `src/data/dictionary.ts` | `hero.card`, role "Software Engineer", status dan subtitle baru |
+| `src/app/layout.tsx` | Metadata disesuaikan dengan headline baru (disarankan) |
 
 ### 13.3 Catatan sebelum rilis
 - `cv.pdf` di `public/` bisa diunduh siapa saja: ganti dengan versi tanpa nomor HP; riwayat git menyimpan versi lama, pertimbangkan repo private
@@ -346,6 +385,11 @@ Status: di Hero, seluruh animasi masuk, latar, dan parallax mati saat `prefers-r
 - Pindahkan data pendidikan dan sertifikat dari `experience`/`skills` ke section terpisah; hapus `About` lama dan data tak terpakai
 - Cek offset anchor (`--nav-h`, Lenis) untuk navbar melayang
 - Polish: Open Graph/SEO, favicon, Lighthouse, uji di HP; jalankan `npm run build` sebelum commit/push
+- Sesuaikan `content.ts` dengan CV terbaru: Freelance Back-End Developer (Okt 2025 – sekarang), magang BID TIK (Mar – Jul 2025, 10 staf dan 2 admin), 3D Animator di Hompimpa (Jan 2019 – Jun 2021), IPK 3.55 (lulus Agt 2026), sertifikat Dbimbing, LSP Untag, KarirNex
+- Ganti teks yang masih menyebut "magang" (`about.facts`, `contact.blurb`) dan label foto "Web & Mobile Developer"
+- Ganti nama file bergaya aman (huruf kecil, tanpa spasi atau `&`): `Back-End-&-API-Integration-Showcase.png`, `Kelulusan 2.jpg`, dan foto About
+- `cv.pdf` publik harus tanpa nomor HP
+- Uji loading, kartu profil, dan klik foto di HP asli; cek Lenis tidak menggulir saat loading
 
 ### 13.4 Riwayat versi
 | Versi | Tanggal | Perubahan |
@@ -354,3 +398,5 @@ Status: di Hero, seluruh animasi masuk, latar, dan parallax mati saat `prefers-r
 | v0.5 | 27 Nov 2026 | Navbar dan Hero selesai; bagian 8.3, 8.4, 9, 11, 12, dan 13 diperbarui |
 | v0.6 | 1 Des 2026 | About Me selesai (8.5), pertanyaan terbuka baru (Education, Certifications, foto), catatan rilis (13.3) dipulihkan |
 | v0.7 | 1 Des 2026 | Latar disatukan ke `AuroraBackground`; Journey, Portofolio, Contact selesai; bagian 8.6 sampai 8.8 ditambahkan |
+
+| v0.8 | 1 Des 2026 | Loader baru dan transisi intro (8.9), ProfileCard 3D (8.10), headline Software Engineer, kartu mockup Hero disesuaikan CV, kursor berkedip, PhotoStack klik/geser, exploring berwarna |
