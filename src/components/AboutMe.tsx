@@ -7,6 +7,7 @@ import PhotoStack from "./PhotoStack";
 import { about } from "@/data/content";
 import { useLang } from "@/lib/i18n";
 import { dict } from "@/data/dictionary";
+import AuroraBackground from "./AuroraBackground";
 
 // Ganti dengan 3 fotomu di public/about/ (rasio 4:5, di bawah ~200 KB per file)
 const PHOTOS = [
@@ -14,30 +15,6 @@ const PHOTOS = [
   { src: "/photo2.jpg", alt: "Foto Faril 2", fit: "contain" },
   { src: "/photo3.jpg", alt: "Foto Faril 3", fit: "cover" },
 ] as const;
-
-/* ---------- Latar (sama dengan hero, versi lebih ringan) ---------- */
-const MESH_BG =
-  "radial-gradient(at 12% 18%, #1b2f6b 0px, transparent 50%)," +
-  "radial-gradient(at 88% 12%, #3b4a63 0px, transparent 50%)," +
-  "radial-gradient(at 80% 88%, #1a2f66 0px, transparent 50%)," +
-  "radial-gradient(at 8% 85%, #2b3442 0px, transparent 50%)," +
-  "radial-gradient(at 50% 50%, #1d2740 0px, transparent 60%)";
-
-// Titik berkedip: nilai tetap (bukan acak) supaya server dan browser sama
-const particleColors = ["bg-white", "bg-sky-300", "bg-blue-200", "bg-slate-300"];
-const particles = Array.from({ length: 16 }, (_, i) => ({
-  left: (i * 37 + 11) % 100,
-  top: (i * 53 + 7) % 100,
-  size: 2 + (i % 3) * 1.5,
-  dur: 6 + (i % 5) * 1.6,
-  color: particleColors[i % 4],
-}));
-
-const bubbles = [
-  { left: "4%", top: "14%", size: 84 },
-  { left: "92%", top: "60%", size: 110 },
-  { left: "50%", top: "93%", size: 64 },
-];
 
 const brackets = [
   "origin-top-left left-4 top-4 rounded-tl-lg border-l-2 border-t-2",
@@ -116,125 +93,27 @@ export default function AboutMe() {
           "-=1.2"
         );
 
-      /* ================= Animasi latar (looping) ================= */
-      const loops: gsap.core.Tween[] = [];
-      const rand = gsap.utils.random;
-      const sign = () => (Math.random() < 0.5 ? -1 : 1);
-      const desync = (tw: gsap.core.Tween) => {
-        tw.progress(rand(0, 1)); // titik awal siklus diacak
-        return tw;
-      };
-      const loop = { ease: "sine.inOut", yoyo: true, repeat: -1 };
-
-      // Orb besar: mengambang diagonal
-      gsap.utils.toArray<HTMLElement>(".about-orb").forEach((el) => {
-        loops.push(
-          desync(
-            gsap.to(el, {
-              x: sign() * rand(60, 110),
-              y: sign() * rand(40, 80),
-              scale: rand(0.95, 1.15),
-              duration: rand(12, 18),
-              ...loop,
-            })
-          )
-        );
-      });
-
-      // Glass bubble: hanya di layar lebar
-      if (window.matchMedia("(min-width: 768px)").matches) {
-        gsap.utils.toArray<HTMLElement>(".about-bubble").forEach((el) => {
-          loops.push(
-            desync(
-              gsap.to(el, {
-                x: sign() * rand(15, 30),
-                y: sign() * rand(25, 45),
-                rotation: sign() * rand(90, 180),
-                duration: rand(12, 18),
-                ...loop,
-              })
-            )
-          );
-        });
-      }
-
-      // Titik: drift pelan + kedip
-      gsap.utils.toArray<HTMLElement>(".about-particle").forEach((el, i) => {
-        loops.push(
-          desync(
-            gsap.to(el, {
-              y: -rand(8, 24),
-              x: sign() * rand(4, 14),
-              opacity: rand(0.1, 0.6),
-              duration: particles[i].dur,
-              ...loop,
-            })
-          )
-        );
-      });
-
-      // Cahaya yang berputar di tepi card
-      loops.push(gsap.to(".about-spin", { rotation: 360, duration: 9, ease: "none", repeat: -1 }));
-
-      // Hemat tenaga: jeda semua animasi latar saat section tidak terlihat
+      /* ================= Cahaya berputar di tepi card ================= */
+      const spin = gsap.to(".about-spin", { rotation: 360, duration: 9, ease: "none", repeat: -1 });
       const st = ScrollTrigger.create({
         trigger: root.current,
         start: "top bottom",
         end: "bottom top",
-        onToggle: (self) => loops.forEach((tw) => (self.isActive ? tw.resume() : tw.pause())),
+        onToggle: (self) => (self.isActive ? spin.resume() : spin.pause()),
       });
-      if (!st.isActive) loops.forEach((tw) => tw.pause());
+      if (!st.isActive) spin.pause();
     }, root);
 
     return () => ctx.revert();
   }, []);
-
-  <div
-  aria-hidden="true"
-  className="pointer-events-none absolute inset-x-0 top-0 z-0 h-px bg-linear-to-r from-transparent via-white/25 to-transparent"
-/>
 
   return (
     <section
       ref={root}
       id="about"
       className="relative scroll-mt-16 overflow-hidden px-4 py-24 sm:px-8 lg:px-12"
-      style={{ backgroundColor: "#0A1020", backgroundImage: MESH_BG }}
     >
-      {/* ===== Latar ===== */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
-        <div className="about-orb absolute -left-32 -top-24 h-[30rem] w-[30rem] rounded-full bg-linear-to-br from-blue-700/40 to-indigo-900/30 blur-3xl" />
-        <div className="about-orb absolute -bottom-40 -right-32 h-[32rem] w-[32rem] rounded-full bg-linear-to-br from-slate-500/35 to-slate-700/30 blur-3xl" />
-
-        {bubbles.map((b, i) => (
-          <span
-            key={i}
-            className="about-bubble absolute hidden rounded-full border border-white/25 shadow-[inset_0_0_24px_rgba(255,255,255,0.18),0_8px_24px_rgba(0,0,0,0.25)] md:block"
-            style={{
-              left: b.left,
-              top: b.top,
-              width: b.size,
-              height: b.size,
-              background:
-                "radial-gradient(circle at 30% 25%, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.12) 35%, rgba(255,255,255,0.03) 70%)",
-            }}
-          />
-        ))}
-
-        {particles.map((p, i) => (
-          <span
-            key={i}
-            className={`about-particle absolute rounded-full ${p.color}`}
-            style={{
-              left: `${p.left}%`,
-              top: `${p.top}%`,
-              width: p.size,
-              height: p.size,
-              opacity: 0.25,
-            }}
-          />
-        ))}
-      </div>
+    <AuroraBackground variant="b" divider />
 
       {/* ===== Card ===== */}
       <div className="about-card relative z-10 mx-auto max-w-7xl">        {/* Bingkai: cahaya biru yang berputar di tepi card */}

@@ -123,6 +123,7 @@ export default function Portfolio({ projects }: { projects: Project[] }) {
       heading={t.heading}
       tabs={tabs}
       variant="b"
+      divider
     />
   );
 }

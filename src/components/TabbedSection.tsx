@@ -11,50 +11,9 @@ import {
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import AuroraBackground, { type AuroraVariant } from "./AuroraBackground";
 
 export type TabDef = { id: string; label: string; panel: ReactNode };
-
-/* ---------- Latar gelap (sama keluarga dengan Hero & About) ---------- */
-// variant "a" dan "b" dibedakan posisi cahayanya agar section tidak terlihat kembar
-const MESH = {
-  a:
-    "radial-gradient(at 12% 18%, #1b2f6b 0px, transparent 50%)," +
-    "radial-gradient(at 88% 12%, #3b4a63 0px, transparent 50%)," +
-    "radial-gradient(at 80% 88%, #1a2f66 0px, transparent 50%)," +
-    "radial-gradient(at 8% 85%, #2b3442 0px, transparent 50%)," +
-    "radial-gradient(at 50% 50%, #1d2740 0px, transparent 60%)",
-  b:
-    "radial-gradient(at 85% 15%, #1b2f6b 0px, transparent 50%)," +
-    "radial-gradient(at 12% 10%, #2b3442 0px, transparent 50%)," +
-    "radial-gradient(at 20% 90%, #1a2f66 0px, transparent 50%)," +
-    "radial-gradient(at 90% 85%, #3b4a63 0px, transparent 50%)," +
-    "radial-gradient(at 50% 45%, #1d2740 0px, transparent 60%)",
-} as const;
-
-const BUBBLES = {
-  a: [
-    { left: "4%", top: "18%", size: 84 },
-    { left: "92%", top: "62%", size: 100 },
-    { left: "50%", top: "94%", size: 60 },
-  ],
-  b: [
-    { left: "94%", top: "12%", size: 90 },
-    { left: "3%", top: "70%", size: 110 },
-    { left: "48%", top: "4%", size: 56 },
-  ],
-} as const;
-
-// Titik berkedip: nilai tetap (bukan acak) supaya server dan browser sama
-const particleColors = ["bg-white", "bg-sky-300", "bg-blue-200", "bg-slate-300"];
-const makeParticles = (off: number) =>
-  Array.from({ length: 14 }, (_, i) => ({
-    left: (i * 37 + 11 + off) % 100,
-    top: (i * 53 + 7 + off * 2) % 100,
-    size: 2 + (i % 3) * 1.5,
-    dur: 6 + (i % 5) * 1.6,
-    color: particleColors[i % 4],
-  }));
-const PARTICLES = { a: makeParticles(0), b: makeParticles(23) };
 
 /* ---------- Potongan kecil yang dipakai bersama oleh kartu ---------- */
 export function Chip({ children }: { children: ReactNode }) {
@@ -118,12 +77,14 @@ export default function TabbedSection({
   heading,
   tabs,
   variant = "a",
+  divider = false,
 }: {
   id: string;
   kicker: string;
   heading: string;
   tabs: TabDef[];
-  variant?: "a" | "b"; // membedakan posisi cahaya latar antar section
+  variant?: AuroraVariant;
+  divider?: boolean;
 }) {
   const uid = useId();
   const root = useRef<HTMLElement>(null);
@@ -132,8 +93,6 @@ export default function TabbedSection({
   const mounted = useRef(false);
   const [active, setActive] = useState(tabs[0]?.id);
 
-  const particles = PARTICLES[variant];
-  const bubbles = BUBBLES[variant];
 
   // Kalau tab aktif hilang (mis. data berubah), pakai tab pertama
   const current = tabs.find((t) => t.id === active) ?? tabs[0];
@@ -174,78 +133,11 @@ export default function TabbedSection({
           },
           "-=0.4"
         );
+      }, root);
+  
+      return () => ctx.revert();
+    }, []);
 
-      /* ===== Latar (looping) ===== */
-      const loops: gsap.core.Tween[] = [];
-      const rand = gsap.utils.random;
-      const sign = () => (Math.random() < 0.5 ? -1 : 1);
-      const desync = (tw: gsap.core.Tween) => {
-        tw.progress(rand(0, 1)); // titik awal siklus diacak
-        return tw;
-      };
-      const loop = { ease: "sine.inOut", yoyo: true, repeat: -1 };
-
-      // Orb besar: mengambang diagonal
-      gsap.utils.toArray<HTMLElement>(".tb-orb").forEach((el) => {
-        loops.push(
-          desync(
-            gsap.to(el, {
-              x: sign() * rand(60, 110),
-              y: sign() * rand(40, 80),
-              scale: rand(0.95, 1.15),
-              duration: rand(8, 12),
-              ...loop,
-            })
-          )
-        );
-      });
-
-      // Glass bubble: hanya di layar lebar
-      if (window.matchMedia("(min-width: 768px)").matches) {
-        gsap.utils.toArray<HTMLElement>(".tb-bubble").forEach((el) => {
-          loops.push(
-            desync(
-              gsap.to(el, {
-                x: sign() * rand(15, 30),
-                y: sign() * rand(25, 45),
-                rotation: sign() * rand(90, 180),
-                duration: rand(10, 14),
-                ...loop,
-              })
-            )
-          );
-        });
-      }
-
-      // Titik: drift pelan + kedip
-      gsap.utils.toArray<HTMLElement>(".tb-particle").forEach((el, i) => {
-        loops.push(
-          desync(
-            gsap.to(el, {
-              y: -rand(8, 24),
-              x: sign() * rand(4, 14),
-              opacity: rand(0.1, 0.6),
-              duration: particles[i]?.dur ?? 8,
-              ...loop,
-            })
-          )
-        );
-      });
-
-      // Hemat tenaga: jeda semua animasi latar saat section tidak terlihat
-      const st = ScrollTrigger.create({
-        trigger: root.current,
-        start: "top bottom",
-        end: "bottom top",
-        onToggle: (self) =>
-          loops.forEach((tw) => (self.isActive ? tw.resume() : tw.pause())),
-      });
-      if (!st.isActive) loops.forEach((tw) => tw.pause());
-    }, root);
-
-    return () => ctx.revert();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   /* Animasi saat pindah tab */
   useEffect(() => {
@@ -292,51 +184,8 @@ export default function TabbedSection({
       ref={root}
       id={id}
       className="relative scroll-mt-16 overflow-hidden px-4 py-24 sm:px-8 lg:px-12"
-      style={{ backgroundColor: "#0A1020", backgroundImage: MESH[variant] }}
     >
-      {/* ===== Latar ===== */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
-        {variant === "a" ? (
-          <>
-            <div className="tb-orb absolute -left-32 -top-24 h-[30rem] w-[30rem] rounded-full bg-linear-to-br from-blue-700/40 to-indigo-900/30 blur-3xl" />
-            <div className="tb-orb absolute -bottom-40 -right-32 h-[32rem] w-[32rem] rounded-full bg-linear-to-br from-slate-500/35 to-slate-700/30 blur-3xl" />
-          </>
-        ) : (
-          <>
-            <div className="tb-orb absolute -right-32 -top-24 h-[30rem] w-[30rem] rounded-full bg-linear-to-br from-slate-500/35 to-slate-700/30 blur-3xl" />
-            <div className="tb-orb absolute -bottom-40 -left-32 h-[32rem] w-[32rem] rounded-full bg-linear-to-br from-blue-700/40 to-indigo-900/30 blur-3xl" />
-          </>
-        )}
-
-        {bubbles.map((b, i) => (
-          <span
-            key={i}
-            className="tb-bubble absolute hidden rounded-full border border-white/25 shadow-[inset_0_0_24px_rgba(255,255,255,0.18),0_8px_24px_rgba(0,0,0,0.25)] md:block"
-            style={{
-              left: b.left,
-              top: b.top,
-              width: b.size,
-              height: b.size,
-              background:
-                "radial-gradient(circle at 30% 25%, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.12) 35%, rgba(255,255,255,0.03) 70%)",
-            }}
-          />
-        ))}
-
-        {particles.map((p, i) => (
-          <span
-            key={i}
-            className={`tb-particle absolute rounded-full ${p.color}`}
-            style={{
-              left: `${p.left}%`,
-              top: `${p.top}%`,
-              width: p.size,
-              height: p.size,
-              opacity: 0.25,
-            }}
-          />
-        ))}
-      </div>
+      <AuroraBackground variant={variant} divider={divider} />
 
       {/* ===== Konten ===== */}
       <div className="relative z-10 mx-auto max-w-7xl">

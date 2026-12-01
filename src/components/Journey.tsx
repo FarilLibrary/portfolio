@@ -134,6 +134,7 @@ export default function Journey() {
         heading={t.heading}
         tabs={tabs}
         variant="a"
+        divider
       />
 
       {open && (
