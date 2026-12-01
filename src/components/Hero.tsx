@@ -6,13 +6,16 @@ import gsap from "gsap";
 import { FaGithub, FaLinkedinIn, FaEnvelope } from "react-icons/fa6";
 import { useLang } from "@/lib/i18n";
 import { dict } from "@/data/dictionary";
+import { contact } from "@/data/content";
+import AuroraBackground from "./AuroraBackground";
 
 const PROFILE_SRC = "/profile.jpg"; 
 const PHOTO_STYLE: "framed" | "cutout" = "framed";
 const CV_HREF = "/cv.pdf";
-const EMAIL = "farilrahman27@email.com";
-const GITHUB = "https://github.com/username";
-const LINKEDIN = "https://www.linkedin.com/in/username";
+const link = (label: string) => contact.links.find((l) => l.label === label)?.href ?? "#";
+const EMAIL = contact.email;
+const GITHUB = link("GitHub");
+const LINKEDIN = link("LinkedIn");
 
 const cards = [
   { label: "Flutter Developer", image: "/mockups/github-banner.png", variant: 0, pos: "left-[34%] top-[0%]" },
@@ -20,46 +23,6 @@ const cards = [
   { label: "UI/UX Design", image: "/mockups/angkringanku-showcase.png", variant: 2, pos: "left-[30%] top-[68%]" },
 ] as const;
 
-const SPEED = 0.68; 
-const PARALLAX = true; 
-
-function mulberry32(seed: number) {
-  return function () {
-    seed |= 0;
-    seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-const rnd = mulberry32(11);
-const PARTICLE_COUNT = 50;
-const particleColors = ["bg-white", "bg-slate-300", "bg-sky-300", "bg-blue-200"];
-const particles = Array.from({ length: PARTICLE_COUNT }, (_, i) => ({
-  left: +(rnd() * 100).toFixed(2),
-  top: +(rnd() * 100).toFixed(2),
-  size: +(2 + rnd() * 4).toFixed(1),
-  opacity: +(0.2 + rnd() * 0.35).toFixed(2),
-  color: particleColors[i % particleColors.length],
-}));
-
-const bubbles = [
-  { left: "3%", top: "16%", size: 96 },
-  { left: "91%", top: "10%", size: 64 },
-  { left: "5%", top: "70%", size: 124 },
-  { left: "92%", top: "64%", size: 84 },
-  { left: "54%", top: "92%", size: 72 },
-] as const;
-
-// Mesh gradient: Midnight Blue + Slate + Charcoal
-const MESH_BG =
-  "radial-gradient(at 12% 18%, #1b2f6b 0px, transparent 50%)," +
-  "radial-gradient(at 88% 12%, #3b4a63 0px, transparent 50%)," +
-  "radial-gradient(at 80% 88%, #1a2f66 0px, transparent 50%)," +
-  "radial-gradient(at 8% 85%, #2b3442 0px, transparent 50%)," +
-  "radial-gradient(at 50% 50%, #1d2740 0px, transparent 60%)";
-
-// Sudut frame foto: 4 siku putih transparan
 const brackets = [
   "origin-top-left -left-3 -top-3 rounded-tl-xl border-l-2 border-t-2",
   "origin-top-right -right-3 -top-3 rounded-tr-xl border-r-2 border-t-2",
@@ -67,14 +30,12 @@ const brackets = [
   "origin-bottom-right -bottom-3 -right-3 rounded-br-xl border-b-2 border-r-2",
 ];
 
-/* ---------- Nama: fade in + slide up per kata ---------- */
 function Name({ text }: { text: string }) {
   return (
     <>
       {text.split(" ").map((w, i) => (
         <span
           key={i}
-          // Mau kata kedua lebih redup? ganti "text-white" jadi: i === 0 ? "text-white" : "text-white/60"
           className="name-word mr-[0.25em] inline-block text-white last:mr-0"
         >
           {w}
@@ -84,7 +45,6 @@ function Name({ text }: { text: string }) {
   );
 }
 
-/* ---------- Efek mesin ketik untuk teks profesi ---------- */
 function Typewriter({ text, active }: { text: string; active: boolean }) {
   const [n, setN] = useState(0);
   const firstRun = useRef(true);
@@ -112,7 +72,6 @@ function Typewriter({ text, active }: { text: string; active: boolean }) {
     <>
       <span className="sr-only">{text}</span>
       <span aria-hidden="true" className="relative inline-block">
-        {/* Teks penuh tak terlihat: menjaga lebar agar layout tidak bergeser */}
         <span className="invisible whitespace-nowrap">{text}</span>
         <span className="absolute left-0 top-0 whitespace-nowrap">
           {text.slice(0, n)}
@@ -197,8 +156,6 @@ export default function Hero() {
     if (!ready) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    let removeParallax = () => {};
-
     const ctx = gsap.context(() => {
       /* ================= Animasi masuk ================= */
       gsap.fromTo(
@@ -252,73 +209,13 @@ export default function Hero() {
           "-=1.2"
         );
 
-      /* ================= Animasi latar ================= */
-      const sign = () => (Math.random() < 0.5 ? -1 : 1);
-      const dur = (a: number, b: number) => gsap.utils.random(a, b) * SPEED;
-      const eases = ["sine.inOut", "power1.inOut", "power2.inOut"];
-      const loop = () => ({
-        ease: gsap.utils.random(eases) as string,
-        yoyo: true,
-        repeat: -1,
-      });
-      const desync = (tw: gsap.core.Tween) => {
-        tw.progress(gsap.utils.random(0, 1));
-      };
 
-      gsap.utils.toArray<HTMLElement>(".orb-lg").forEach((el) => {
-        desync(
-          gsap.to(el, {
-            x: sign() * gsap.utils.random(70, 120),
-            y: sign() * gsap.utils.random(50, 90),
-            scale: gsap.utils.random(0.95, 1.15),
-            duration: dur(12, 18),
-            ...loop(),
-          })
-        );
-      });
+/* ================= Animasi latar ================= */
 
-      gsap.utils.toArray<HTMLElement>(".orb-sm").forEach((el) => {
-        desync(
-          gsap.to(el, {
-            y: sign() * gsap.utils.random(35, 60),
-            x: sign() * gsap.utils.random(5, 20),
-            duration: dur(8, 12),
-            ...loop(),
-          })
-        );
-      });
+        const desync = (tw: gsap.core.Tween) => {
+          tw.progress(gsap.utils.random(0, 1));
+        };
 
-      gsap.utils.toArray<HTMLElement>(".particle").forEach((el) => {
-        desync(
-          gsap.to(el, {
-            x: sign() * gsap.utils.random(30, 90),
-            y: sign() * gsap.utils.random(30, 90),
-            duration: dur(10, 20),
-            ...loop(),
-          })
-        );
-        desync(
-          gsap.to(el, {
-            opacity: gsap.utils.random(0.08, 0.6),
-            duration: dur(4, 8),
-            ...loop(),
-          })
-        );
-      });
-
-      gsap.utils.toArray<HTMLElement>(".bubble").forEach((el) => {
-        desync(
-          gsap.to(el, {
-            x: sign() * gsap.utils.random(15, 30),
-            y: sign() * gsap.utils.random(25, 45),
-            rotation: sign() * gsap.utils.random(90, 180),
-            duration: dur(15, 20),
-            ...loop(),
-          })
-        );
-      });
-
-      // Glow pulse di belakang foto
       desync(
         gsap.to(".halo", {
           opacity: 0.95,
@@ -329,56 +226,6 @@ export default function Hero() {
           repeat: -1,
         })
       );
-
-      /* ================= Parallax mengikuti mouse ================= */
-      const section = root.current;
-      if (
-        PARALLAX &&
-        section &&
-        window.matchMedia("(hover: hover) and (pointer: fine)").matches
-      ) {
-        // depth positif = latar bergerak berlawanan kursor; negatif = searah
-        const layers = [
-          { sel: ".parallax-orbs", depth: 25 },
-          { sel: ".parallax-particles", depth: 40 },
-          { sel: ".parallax-bubbles", depth: 60 },
-          { sel: ".parallax-photo", depth: -10 },
-          { sel: ".parallax-cards", depth: -16 },
-        ]
-          .map(({ sel, depth }) => {
-            const el = section.querySelector<HTMLElement>(sel);
-            if (!el) return null;
-            const opts = { duration: 0.9, ease: "power3.out" };
-            return {
-              depth,
-              x: gsap.quickTo(el, "x", opts),
-              y: gsap.quickTo(el, "y", opts),
-            };
-          })
-          .filter((l): l is NonNullable<typeof l> => l !== null);
-
-        const onMove = (e: PointerEvent) => {
-          const r = section.getBoundingClientRect();
-          const nx = ((e.clientX - r.left) / r.width) * 2 - 1;
-          const ny = ((e.clientY - r.top) / r.height) * 2 - 1;
-          layers.forEach((l) => {
-            l.x(-nx * l.depth);
-            l.y(-ny * l.depth);
-          });
-        };
-        const onLeave = () => {
-          layers.forEach((l) => {
-            l.x(0);
-            l.y(0);
-          });
-        };
-        section.addEventListener("pointermove", onMove);
-        section.addEventListener("pointerleave", onLeave);
-        removeParallax = () => {
-          section.removeEventListener("pointermove", onMove);
-          section.removeEventListener("pointerleave", onLeave);
-        };
-      }
 
       /* ================= Kartu mockup melayang ================= */
       if (window.matchMedia("(hover: hover) and (min-width: 1024px)").matches) {
@@ -396,65 +243,17 @@ export default function Hero() {
     }, root);
 
     return () => {
-      removeParallax();
       ctx.revert();
     };
   }, [ready]);
 
   return (
-    <section
-      ref={root}
-      id="home"
-      className="relative flex min-h-screen items-center overflow-hidden px-4 pb-16 pt-28 sm:px-8 lg:px-12"
-      style={{ backgroundColor: "#0A1020", backgroundImage: MESH_BG }}
-    >
-      {/* ===== Latar: Midnight Blue + Slate + Charcoal ===== */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0"
+      <section
+        ref={root}
+        id="home"
+        className="relative flex min-h-screen items-center overflow-hidden px-4 pb-16 pt-28 sm:px-8 lg:px-12"
       >
-        <div className="parallax-orbs absolute inset-0">
-          <div className="orb-lg absolute -left-32 -top-24 h-[34rem] w-[34rem] rounded-full bg-linear-to-br from-blue-700/40 to-indigo-900/30 blur-3xl" />
-          <div className="orb-lg absolute -bottom-40 -right-32 h-[38rem] w-[38rem] rounded-full bg-linear-to-br from-slate-500/35 to-slate-700/30 blur-3xl" />
-          <div className="orb-sm absolute right-[12%] top-[6%] h-56 w-56 rounded-full bg-linear-to-br from-blue-500/35 to-sky-700/25 blur-2xl" />
-          <div className="orb-sm absolute bottom-[10%] left-[8%] h-48 w-48 rounded-full bg-linear-to-br from-slate-400/30 to-slate-600/25 blur-2xl" />
-          <div className="orb-sm absolute left-[38%] -top-12 h-40 w-40 rounded-full bg-linear-to-br from-zinc-500/30 to-neutral-700/30 blur-2xl" />
-          <div className="orb-sm absolute bottom-[26%] right-[3%] h-44 w-44 rounded-full bg-linear-to-br from-indigo-500/35 to-blue-800/25 blur-2xl" />
-        </div>
-
-        <div className="parallax-bubbles absolute inset-0">
-          {bubbles.map((b, i) => (
-            <span
-              key={i}
-              className="bubble absolute rounded-full border border-white/25 shadow-[inset_0_0_24px_rgba(255,255,255,0.18),0_8px_24px_rgba(0,0,0,0.25)] backdrop-blur-sm"
-              style={{
-                left: b.left,
-                top: b.top,
-                width: b.size,
-                height: b.size,
-                background:
-                  "radial-gradient(circle at 30% 25%, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.12) 35%, rgba(255,255,255,0.03) 70%)",
-              }}
-            />
-          ))}
-        </div>
-
-        <div className="parallax-particles absolute inset-0">
-          {particles.map((p, i) => (
-            <span
-              key={i}
-              className={`particle absolute rounded-full ${p.color}`}
-              style={{
-                left: `${p.left}%`,
-                top: `${p.top}%`,
-                width: p.size,
-                height: p.size,
-                opacity: p.opacity,
-              }}
-            />
-          ))}
-        </div>
-      </div>
+        <AuroraBackground variant="a" />
 
       {/* ===== Konten langsung di atas latar (tanpa card) ===== */}
       <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-10 lg:grid-cols-[1.4fr_0.8fr_320px] lg:gap-6">

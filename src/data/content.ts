@@ -247,7 +247,7 @@ export const skillGroups = skills.filter((g) => g.group.en !== "Certificates");
 export const contact = {
   email: "farilrahman27@gmail.com",
   links: [
-    { label: "GitHub", href: "https://github.com/faril123" },
+    { label: "GitHub", href: "https://github.com/FarilLibrary" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/faril-rahman-50ab0724b/" },
   ],
 };

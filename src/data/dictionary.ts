@@ -40,8 +40,13 @@ const en = {
     github: "GitHub",
   },
   contact: {
-    blurb:
-      "Open to internships, collaborations, and interesting projects. Feel free to reach out.",
+    kicker: "Contact",
+    heading: "Let's build something together",
+    blurb: "Open to internships, collaborations, and interesting projects. Feel free to reach out.",
+    emailCta: "Send an email",
+    copy: "Copy",
+    copied: "Copied!",
+    backToTop: "Back to top",
   },
   about: {
     kicker: "About Me",
@@ -115,8 +120,13 @@ const id: typeof en = {
     github: "GitHub",
   },
   contact: {
-    blurb:
-      "Terbuka untuk magang, kolaborasi, dan proyek menarik. Silakan hubungi saya.",
+    kicker: "Kontak",
+    heading: "Yuk, bangun sesuatu bersama",
+    blurb: "Terbuka untuk magang, kolaborasi, dan proyek menarik. Silakan hubungi saya.",
+    emailCta: "Kirim email",
+    copy: "Salin",
+    copied: "Tersalin!",
+    backToTop: "Kembali ke atas",
   },
   about: {
     kicker: "Tentang Saya",
