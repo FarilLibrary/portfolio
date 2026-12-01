@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
 type Photo = { src: string; alt: string; fit?: "cover" | "contain" };
@@ -22,6 +22,9 @@ export default function PhotoStack({
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const n = photos.length;
+  const startX = useRef<number | null>(null);
+  const swiped = useRef(false);
+  const go = (i: number) => setActive(((i % n) + n) % n);
 
   useEffect(() => {
     if (paused || n < 2) return;
@@ -35,7 +38,23 @@ export default function PhotoStack({
       onPointerEnter={() => setPaused(true)}
       onPointerLeave={() => setPaused(false)}
     >
-      <div className="relative mx-auto aspect-[1/1.1] w-full max-w-[300px]">
+          <div
+        className="relative mx-auto aspect-[1/1.1] w-full max-w-[300px] touch-pan-y"
+        onPointerDown={(e) => {
+          startX.current = e.clientX;
+          swiped.current = false;
+        }}
+        onPointerUp={(e) => {
+          if (startX.current === null) return;
+          const dx = e.clientX - startX.current;
+          startX.current = null;
+          if (Math.abs(dx) > 40) {
+            swiped.current = true; // geser: jangan dihitung sebagai klik
+            go(active + (dx < 0 ? 1 : -1));
+          }
+        }}
+        onPointerCancel={() => (startX.current = null)}
+      >
         {/* Lingkaran lembut di belakang kartu */}
         <div
           aria-hidden="true"
@@ -49,7 +68,27 @@ export default function PhotoStack({
             <div
               key={`${p.src}-${i}`}
               aria-hidden={pos !== 0}
-              className="absolute left-[11%] top-[4%] aspect-[4/5] w-[78%] rounded-3xl border-2 border-[#2f343b]/70 bg-white p-2 shadow-[0_16px_40px_rgba(0,0,0,0.14)] will-change-transform"
+              role={pos === 0 ? "button" : undefined}
+              tabIndex={pos === 0 ? 0 : undefined}
+              aria-label={pos === 0 ? "Foto berikutnya" : undefined}
+              onClick={() => {
+                if (swiped.current) {
+                  swiped.current = false;
+                  return;
+                }
+                go(pos === 0 ? active + 1 : i);
+              }}
+              onKeyDown={
+                pos === 0
+                  ? (e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        go(active + 1);
+                      }
+                    }
+                  : undefined
+              }
+              className="absolute left-[11%] top-[4%] aspect-[4/5] w-[78%] cursor-pointer rounded-3xl border-2 border-[#2f343b]/70 bg-white p-2 shadow-[0_16px_40px_rgba(0,0,0,0.14)] will-change-transform"
               style={{
                 transform: `translate(${s.x}%, ${s.y}%) rotate(${s.r}deg) scale(${s.s})`,
                 zIndex: s.z,

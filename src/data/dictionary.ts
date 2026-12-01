@@ -57,10 +57,10 @@ const en = {
   about: {
     kicker: "About Me",
     headline: "Hey, I'm Faril Rahman!",
-    photoLabels: ["Web & Mobile Developer", "Always learning", "Love to build"],
+    photoLabels: ["Always Learning", "Travelling", "Playfull"],
     exploringLabel: "Currently exploring",
     exploring: ["Web Dev", "AI / ML", "Data", "Cybersecurity"],
-    facts: ["UNTAG Surabaya, Informatics", "Surabaya, Indonesia", "Open to intern & collaborate"],
+    facts: ["UNTAG Surabaya, Informatics", "Surabaya, Indonesia", "Open to work & collaborate"],
   },
   journey: {
     kicker: "Journey",
@@ -144,10 +144,10 @@ const id: typeof en = {
   about: {
     kicker: "Tentang Saya",
     headline: "Hai, Namaku Faril Rahman!",
-    photoLabels: ["Web & Mobile Developer", "Terus belajar", "Senang membangun"],
+    photoLabels: ["Terus Belajar", "Bepergian", "Senang bermain"],
     exploringLabel: "Sedang dipelajari",
     exploring: ["Web Dev", "AI / ML", "Data", "Cybersecurity"],
-    facts: ["UNTAG Surabaya, Teknik Informatika", "Surabaya, Indonesia", "Terbuka untuk magang & kolaborasi"],
+    facts: ["UNTAG Surabaya, Teknik Informatika", "Surabaya, Indonesia", "Terbuka untuk kerja & kolaborasi"],
   },
   journey: {
     kicker: "Pengalaman",

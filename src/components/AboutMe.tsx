@@ -23,6 +23,13 @@ const brackets = [
   "origin-bottom-right bottom-4 right-4 rounded-br-lg border-b-2 border-r-2",
 ];
 
+const EXPLORING_COLORS = [
+  { text: "text-emerald-600", dot: "bg-emerald-500" }, // Web Dev
+  { text: "text-blue-600", dot: "bg-blue-500" },       // AI / ML
+  { text: "text-amber-600", dot: "bg-amber-500" },     // Data
+  { text: "text-rose-600", dot: "bg-rose-500" },       // Cybersecurity
+];
+
 /* ---------- Judul: muncul kata demi kata ---------- */
 function Words({ text }: { text: string }) {
   return (
@@ -189,13 +196,16 @@ export default function AboutMe() {
                 <p className="text-[12px] font-medium uppercase tracking-[0.22em] text-muted">
                     {t.exploringLabel}
                 </p>
-                <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-display text-[15px] font-medium text-ink">
-                    {t.exploring.map((item, i) => (
-                    <span key={item} className="flex items-center gap-3">
-                        {i > 0 && <span aria-hidden="true" className="h-1 w-1 rounded-full bg-ink/30" />}
+                <p className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 font-display text-[15px] font-medium">
+                  {t.exploring.map((item, i) => {
+                    const c = EXPLORING_COLORS[i % EXPLORING_COLORS.length];
+                    return (
+                      <span key={item} className={`flex items-center gap-2 ${c.text}`}>
+                        <span aria-hidden="true" className={`h-2 w-2 rounded-full ${c.dot}`} />
                         {item}
-                    </span>
-                    ))}
+                      </span>
+                    );
+                  })}
                 </p>
                 </div>
 
