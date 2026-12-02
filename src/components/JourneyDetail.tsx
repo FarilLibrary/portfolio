@@ -347,6 +347,15 @@ export default function JourneyDetail({
             {more?.sections?.map((s) => (
               <div key={s.title.en} className="dm-item mt-7">
                 <SectionTitle>{s.title[lang]}</SectionTitle>
+                {s.style === "text" ? (
+                <div className="mt-3 space-y-3">
+                  {s.items.map((it) => (
+                    <p key={it.en} className="font-body text-[15px] leading-relaxed text-ink/75">
+                      {it[lang]}
+                    </p>
+                  ))}
+                </div>
+              ) : (
                 <ul className="mt-3 space-y-2.5">
                   {s.items.map((it) => (
                     <li
@@ -361,6 +370,7 @@ export default function JourneyDetail({
                     </li>
                   ))}
                 </ul>
+              )}
               </div>
             ))}
 

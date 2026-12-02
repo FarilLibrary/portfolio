@@ -67,7 +67,7 @@ const en = {
     heading: "Journey and achievements",
     viewDetail: "View details",
     close: "Close",
-    technologies: "Technologies",
+    technologies: "Tools & Technologies",
     gallery: "Gallery",
     openLink: "Open link",
     tabs: {
