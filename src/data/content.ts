@@ -29,16 +29,17 @@ export type JourneyCategory = "work" | "education" | "certification" | "organiza
 
 export type JourneyItem = {
   category: JourneyCategory;
-  badge?: L; // label kecil di atas judul (opsional)
-  period: L; // boleh string kosong kalau belum ada
+  badge?: L; 
+  period: L; 
   title: L;
   place: string;
-  detail: L; // boleh string kosong
-  tags?: string[]; // chip skill
-  image?: string; // contoh: "/certs/dbimbing.png" (file di folder /public)
-  imageFit?: "cover" | "contain"; // sertifikat otomatis "contain" (tampil utuh)
-  href?: string; // link kredensial / demo; muncul sebagai tombol di jendela detail
-  more?: JourneyMore; // isi jendela "Lihat detail"
+  detail: L; 
+  tags?: string[];
+  image?: string; 
+  imageFit?: "cover" | "contain"; 
+  href?: string; 
+  more?: JourneyMore; 
+  logo?: string;
 };
 
 export type JourneyMore = {
@@ -280,6 +281,8 @@ export const journey: JourneyItem[] = [
        gallery: ["/pengalaman/Kerja-RJ-Faril-1.jpg"],
     },
   },
+
+
   {
     category: "education",
     badge: { en: "Bachelor's", id: "S1" },
@@ -291,6 +294,7 @@ export const journey: JourneyItem[] = [
       id: "IPK 3,55/4,00. Tugas akhir: AngkringanKu, aplikasi pencatatan keuangan untuk usaha angkringan (Flutter & Firebase, SAK EMKM).",
     },
     tags: ["Flutter", "Firebase"],
+    image: "/education/Kelulusan-1.png",
     more: {
       facts: [
         { label: { en: "Program", id: "Program studi" }, value: { en: "B.Sc. Informatics Engineering", id: "Sarjana Teknik Informatika" } },
@@ -312,6 +316,7 @@ export const journey: JourneyItem[] = [
     },
   },
 
+  
   {
     category: "organization",
     badge: { en: "Design Team", id: "Tim Desain" },
@@ -353,26 +358,166 @@ export const journey: JourneyItem[] = [
   {
     category: "certification",
     badge: { en: "Web", id: "Web" },
-    period: { en: "", id: "" },
+    period: { en: "2025", id: "2025" }, 
     title: { en: "Web Application Development", id: "Web Application Development" },
     place: "Dbimbing",
-    detail: { en: "", id: "" },
+    image: "/sertif/dibimbing.jpg",
+    imageFit: "contain", 
+    detail: {
+      en: "One or two sentences about what the program covered.",
+      id: "Satu-dua kalimat tentang apa yang dipelajari di program ini.",
+    },
+    tags: ["HTML", "CSS", "Web Dev"], 
+    more: {
+      facts: [
+        { label: { en: "Issued by", id: "Penerbit" }, value: { en: "Dbimbing", id: "Dbimbing" } },
+        { label: { en: "Issued", id: "Diterbitkan" }, value: { en: "Jun 2025", id: "Jun 2025" } },
+      ],
+      sections: [
+        {
+          title: { en: "About the program", id: "Tentang Program" },
+          style: "text",
+          items: [{ en: "...", id: "..." }],
+        },
+        {
+          title: { en: "Skills covered", id: "Kompetensi" },
+          items: [{ en: "...", id: "..." }],
+        },
+        {
+          title: { en: "Final project", id: "Project Akhir" },
+          style: "text",
+          items: [{ en: "...", id: "..." }],
+        },
+      ],
+      tech: ["..."],
+       //gallery: ["/sertif/dbimbing-project-1.jpg"], 
+      links: 
+        [{ label: { en: "View certificate", id: "Lihat sertifikat" }, href: "/sertif/Sertif-Intern-Hompimpa-Faril.pdf" }     
+        ],
+    },
   },
   {
     category: "certification",
     badge: { en: "Web", id: "Web" },
-    period: { en: "", id: "" },
-    title: { en: "Junior Web Development", id: "Junior Web Development" },
-    place: "LSP Untag Surabaya",
-    detail: { en: "", id: "" },
+    period: { en: "", id: "" }, 
+    title: { en: "Data Analyst", id: "Analisis Data" },
+    place: "KarirNex",
+    image: "/sertif/karirnex.jpg",
+    imageFit: "contain", 
+    detail: {
+      en: "One or two sentences about what the program covered.",
+      id: "Satu-dua kalimat tentang apa yang dipelajari di program ini.",
+    },
+    tags: ["Excel", "Power BI", "Google Biquery"], 
+    more: {
+      facts: [
+        { label: { en: "Issued by", id: "Penerbit" }, value: { en: "Dbimbing", id: "Dbimbing" } },
+        { label: { en: "Issued", id: "Diterbitkan" }, value: { en: "Jun 2025", id: "Jun 2025" } },
+      ],
+      sections: [
+        {
+          title: { en: "About the program", id: "Tentang Program" },
+          style: "text",
+          items: [{ en: "...", id: "..." }],
+        },
+        {
+          title: { en: "Skills covered", id: "Kompetensi" },
+          items: [{ en: "...", id: "..." }],
+        },
+        {
+          title: { en: "Final project", id: "Project Akhir" },
+          style: "text",
+          items: [{ en: "...", id: "..." }],
+        },
+      ],
+      tech: ["..."],
+       //gallery: ["/sertif/karirnex-project-1.jpg"], 
+      links: 
+        [{ label: { en: "View certificate", id: "Lihat sertifikat" }, href: "/sertif/Sertif-Intern-Hompimpa-Faril.pdf" }     
+        ],
+    },
   },
   {
     category: "certification",
-    badge: { en: "Data", id: "Data" },
-    period: { en: "", id: "" },
-    title: { en: "Data Analyst", id: "Data Analyst" },
-    place: "KarirNex",
-    detail: { en: "", id: "" },
+    badge: { en: "Web", id: "Web" },
+    period: { en: "", id: "" }, 
+    title: { en: "Test English", id: "Test Inggris" },
+    place: "English Score : British Council",
+    image: "/sertif/toefl.jpg",
+    imageFit: "contain", 
+    detail: {
+      en: "One or two sentences about what the program covered.",
+      id: "Satu-dua kalimat tentang apa yang dipelajari di program ini.",
+    },
+    tags: ["English Languange"], 
+    more: {
+      facts: [
+        { label: { en: "Issued by", id: "Penerbit" }, value: { en: "Dbimbing", id: "Dbimbing" } },
+        { label: { en: "Issued", id: "Diterbitkan" }, value: { en: "Jun 2025", id: "Jun 2025" } },
+      ],
+      sections: [
+        {
+          title: { en: "About the program", id: "Tentang Program" },
+          style: "text",
+          items: [{ en: "...", id: "..." }],
+        },
+        {
+          title: { en: "Skills covered", id: "Kompetensi" },
+          items: [{ en: "...", id: "..." }],
+        },
+        {
+          title: { en: "Final project", id: "Project Akhir" },
+          style: "text",
+          items: [{ en: "...", id: "..." }],
+        },
+      ],
+      tech: ["..."],
+       //gallery: ["/sertif/toefl-project-1.jpg"], 
+      links: 
+        [{ label: { en: "View certificate", id: "Lihat sertifikat" }, href: "/sertif/Sertif-Intern-Hompimpa-Faril.pdf" }     
+        ],
+    },
+  },
+  {
+    category: "certification",
+    badge: { en: "Web", id: "Web" },
+    period: { en: "", id: "" }, 
+    title: { en: "BNSP", id: "BNSP" },
+    place: "LSP BNSP",
+    image: "/sertif/lsp.jpg",
+    imageFit: "contain", 
+    detail: {
+      en: "One or two sentences about what the program covered.",
+      id: "Satu-dua kalimat tentang apa yang dipelajari di program ini.",
+    },
+    tags: ["HTML", "CSS", "Laravel", "ReactJs", "TextScript"], 
+    more: {
+      facts: [
+        { label: { en: "Issued by", id: "Penerbit" }, value: { en: "Dbimbing", id: "Dbimbing" } },
+        { label: { en: "Issued", id: "Diterbitkan" }, value: { en: "Jun 2025", id: "Jun 2025" } },
+      ],
+      sections: [
+        {
+          title: { en: "About the program", id: "Tentang Program" },
+          style: "text",
+          items: [{ en: "...", id: "..." }],
+        },
+        {
+          title: { en: "Skills covered", id: "Kompetensi" },
+          items: [{ en: "...", id: "..." }],
+        },
+        {
+          title: { en: "Final project", id: "Project Akhir" },
+          style: "text",
+          items: [{ en: "...", id: "..." }],
+        },
+      ],
+      tech: ["..."],
+       //gallery: ["/sertif/BNSP-project-1.jpg"], 
+      links: 
+        [{ label: { en: "View certificate", id: "Lihat sertifikat" }, href: "/sertif/Sertif-Intern-Hompimpa-Faril.pdf" }     
+        ],
+    },
   },
 ];
 
@@ -413,7 +558,6 @@ export const skills: { group: L; items: string[] }[] = [
   },
 ];
 
-// Untuk tab Skills di Portofolio: tanpa grup Sertifikat (sudah pindah ke Pengalaman)
 export const skillGroups = skills.filter((g) => g.group.en !== "Certificates");
 
 export const contact = {

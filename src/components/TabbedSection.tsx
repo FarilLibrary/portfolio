@@ -15,7 +15,6 @@ import AuroraBackground, { type AuroraVariant } from "./AuroraBackground";
 
 export type TabDef = { id: string; label: string; panel: ReactNode };
 
-/* ---------- Potongan kecil yang dipakai bersama oleh kartu ---------- */
 export function Chip({ children }: { children: ReactNode }) {
   return (
     <span className="rounded-md bg-ink/[0.06] px-2 py-0.5 text-[11.5px] text-ink/65">
@@ -32,8 +31,6 @@ export function Badge({ children }: { children: ReactNode }) {
   );
 }
 
-/* Kerangka kartu: outline gradasi biru ke slate, isi putih ke biru muda.
-   Gambar opsional di atas, isi di bawah. */
 export function CardShell({
   image,
   alt,
@@ -42,7 +39,7 @@ export function CardShell({
 }: {
   image?: string;
   alt: string;
-  fit?: "cover" | "contain"; // contain = gambar tampil utuh (mis. sertifikat)
+  fit?: "cover" | "contain"; 
   children: ReactNode;
 }) {
   return (
@@ -70,7 +67,6 @@ export function CardShell({
   );
 }
 
-/* ---------- Section dengan tab ---------- */
 export default function TabbedSection({
   id,
   kicker,
@@ -94,16 +90,13 @@ export default function TabbedSection({
   const [active, setActive] = useState(tabs[0]?.id);
 
 
-  // Kalau tab aktif hilang (mis. data berubah), pakai tab pertama
   const current = tabs.find((t) => t.id === active) ?? tabs[0];
 
-  /* Animasi masuk + animasi latar */
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const ctx = gsap.context(() => {
-      /* ===== Masuk saat di-scroll ===== */
       gsap
         .timeline({
           scrollTrigger: { trigger: root.current, start: "top 70%", once: true },
@@ -139,7 +132,6 @@ export default function TabbedSection({
     }, []);
 
 
-  /* Animasi saat pindah tab */
   useEffect(() => {
     if (!mounted.current) {
       mounted.current = true;
@@ -162,7 +154,6 @@ export default function TabbedSection({
     );
   }, [current?.id]);
 
-  /* Navigasi keyboard: panah kiri/kanan, Home, End */
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     if (!current) return;
     const i = tabs.findIndex((t) => t.id === current.id);
@@ -187,7 +178,6 @@ export default function TabbedSection({
     >
       <AuroraBackground variant={variant} divider={divider} />
 
-      {/* ===== Konten ===== */}
       <div className="relative z-10 mx-auto max-w-7xl">
         <div className="tb-head flex items-center gap-3">
           <span className="h-px w-9 bg-white" />
@@ -200,7 +190,6 @@ export default function TabbedSection({
           {heading}
         </h2>
 
-        {/* Tab bergaya glass: bisa digeser ke samping di layar sempit */}
         <div className="tb-head no-scrollbar -mx-4 mt-8 overflow-x-auto px-4 sm:mx-0 sm:px-0">
           <div
             role="tablist"
