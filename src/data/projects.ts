@@ -8,12 +8,21 @@ export type Project = {
   testing: string[];
   github: string;
   image?: string;
+  detail?: string;    
+  detailEn?: string;  
+  gallery?: string[]; 
+  demo?: string; 
 };
   
   export const projects: Project[] = [
     {
       slug: "angkringanku",
       title: "AngkringanKu",
+      image: "/mockups/angkringanku-showcase.png",
+      detail:
+      "AngkringanKu adalah aplikasi pencatatan keuangan untuk usaha angkringan yang mengacu pada standar SAK EMKM.\n\nDibangun dengan Flutter dan Firebase, lalu diuji dengan Black Box Testing.",
+      detailEn:
+      "AngkringanKu is a financial recording app for angkringan micro-businesses, based on the SAK EMKM standard.\n\nBuilt with Flutter and Firebase, and tested with Black Box Testing.",
       description: "Aplikasi pencatatan keuangan untuk usaha angkringan, mengacu pada SAK EMKM.",
       framework: ["Flutter"],
       database: ["Firebase"],

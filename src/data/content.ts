@@ -317,6 +317,7 @@ export const journey: JourneyItem[] = [
   },
 
   
+
   {
     category: "organization",
     badge: { en: "Design Team", id: "Tim Desain" },
@@ -521,8 +522,7 @@ export const journey: JourneyItem[] = [
   },
 ];
 
-// Dipertahankan agar komponen lama (InfoSections) tetap berjalan.
-// Diturunkan dari `journey`, jadi datanya tidak ditulis dua kali.
+
 export const experience: { period: L; title: L; place: string; detail: L }[] = journey
   .filter((j) => j.category === "work" || j.category === "education")
   .map(({ period, title, place, detail }) => ({ period, title, place, detail }));

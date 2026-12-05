@@ -6,58 +6,45 @@ import { skillGroups } from "@/data/content";
 import { useLang } from "@/lib/i18n";
 import { dict } from "@/data/dictionary";
 import TabbedSection, { Badge, CardShell, Chip, type TabDef } from "./TabbedSection";
+import { useState } from "react";
+import TechChip from "./TechChip";
+import ProjectDetail from "./ProjectDetail";
 
 const MAX_PROJECTS = 6; // sisanya lewat tombol "Lihat semua" (/projects)
 
-/* Baris chip berlabel: Framework / Database / Pengujian */
-function ChipRow({ label, items }: { label: string; items: string[] }) {
-  if (items.length === 0) return null;
-  return (
-    <div className="flex flex-wrap items-center gap-1.5">
-      <span className="mr-1 text-[11.5px] text-muted/80">{label}</span>
-      {items.map((x) => (
-        <Chip key={x}>{x}</Chip>
-      ))}
-    </div>
-  );
-}
-
 function ProjectCard({ p, lang }: { p: Project; lang: "en" | "id" }) {
+  const [open, setOpen] = useState(false);
   const t = dict[lang].projects;
   const desc = lang === "id" ? p.description : p.descriptionEn || p.description;
-  const hasGithub = p.github && p.github !== "#";
+  const stack = [...p.framework, ...p.database];
 
   return (
-    <CardShell image={p.image} alt={p.title}>
-      {p.framework[0] && <Badge>{p.framework[0]}</Badge>}
+    <>
+      <CardShell image={p.image} alt={p.title}>
+        <h3 className="font-display text-[18px] font-semibold leading-snug text-ink">{p.title}</h3>
 
-      <h3 className="mt-3 font-display text-[18px] font-semibold leading-snug text-ink">
-        {p.title}
-      </h3>
+        {desc && (
+          <p className="mt-2 line-clamp-3 font-body text-[14px] leading-relaxed text-ink/70">{desc}</p>
+        )}
 
-      {desc && (
-        <p className="mt-2 line-clamp-3 font-body text-[14px] leading-relaxed text-ink/70">
-          {desc}
-        </p>
-      )}
+        <div className="mt-4 flex flex-wrap gap-1.5">
+          {stack.map((x) => (
+            <TechChip key={x} name={x} />
+          ))}
+        </div>
 
-      <div className="mt-4 space-y-2">
-        <ChipRow label={t.framework} items={p.framework} />
-        <ChipRow label={t.database} items={p.database} />
-        <ChipRow label={t.testing} items={p.testing} />
-      </div>
-
-      {hasGithub && (
-        <a
-          href={p.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-auto pt-5 text-[13px] font-medium text-ink transition-opacity hover:opacity-70"
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="mt-auto flex items-center justify-between border-t border-line pt-4 text-left text-[13px] font-medium text-ink transition-opacity hover:opacity-70"
         >
-          {t.github} ↗
-        </a>
-      )}
-    </CardShell>
+          {t.viewDetails}
+          <span aria-hidden>↗</span>
+        </button>
+      </CardShell>
+
+      {open && <ProjectDetail p={p} lang={lang} onClose={() => setOpen(false)} />}
+    </>
   );
 }
 
