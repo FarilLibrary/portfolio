@@ -19,7 +19,7 @@ export default function ProjectDetail({
   const t = dict[lang].projects;
   const short = lang === "id" ? p.description : p.descriptionEn || p.description;
   const long = lang === "id" ? p.detail : p.detailEn || p.detail;
-  const paragraphs = (long || short).split("\n\n");
+  const paragraphs = (long || short).split(/\n+/);
   const stack = [...p.framework, ...p.database];
   const hasGithub = p.github && p.github !== "#";
 

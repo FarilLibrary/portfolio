@@ -12,6 +12,11 @@ type Page = { id: string; properties: Record<string, Prop> };
 
 const text = (a?: RT) => (a ?? []).map((t) => t.plain_text).join("");
 const tags = (p?: Prop) => (p?.multi_select ?? []).map((o) => o.name);
+const paths = (a?: RT) =>
+  text(a)
+    .split(/[\n,]+/)
+    .map((s) => s.trim())
+    .filter((s) => s.startsWith("/"));
 
 export async function getProjects(): Promise<Project[]> {
   "use cache";
@@ -40,6 +45,7 @@ export async function getProjects(): Promise<Project[]> {
     return data.results.map((pg) => {
       const p = pg.properties;
       const img = text(p.Image?.rich_text);
+      const gal = paths(p.Gallery?.rich_text);
       return {
         slug: pg.id,
         title: text(p.Name?.title),
@@ -48,8 +54,12 @@ export async function getProjects(): Promise<Project[]> {
         framework: tags(p.Framework),
         database: tags(p.Database),
         testing: tags(p.Testing),
-        github: p.GitHub?.url ?? "#",
+        github: p.Github?.url ?? "#",
         image: img.startsWith("/") ? img : undefined,
+        detail: text(p.Detail_ID?.rich_text) || undefined,
+        detailEn: text(p.Detail_EN?.rich_text) || undefined,
+        gallery: gal.length ? gal : undefined,
+        demo: p.Demo?.url ?? undefined,
       };
     });
   } catch (e) {
