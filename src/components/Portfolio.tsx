@@ -5,10 +5,11 @@ import type { Project } from "@/data/projects";
 import { skillGroups } from "@/data/content";
 import { useLang } from "@/lib/i18n";
 import { dict } from "@/data/dictionary";
-import TabbedSection, { Badge, CardShell, Chip, type TabDef } from "./TabbedSection";
+import TabbedSection, { CardShell, type TabDef } from "./TabbedSection";
 import { useState } from "react";
 import TechChip from "./TechChip";
 import ProjectDetail from "./ProjectDetail";
+import SkillOrbit from "./SkillOrbit";
 
 const MAX_PROJECTS = 6; // sisanya lewat tombol "Lihat semua" (/projects)
 
@@ -85,22 +86,7 @@ export default function Portfolio({ projects }: { projects: Project[] }) {
   tabs.push({
     id: "skills",
     label: t.tabs.skills,
-    panel: (
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {skillGroups.map((g) => (
-          <CardShell key={g.group.en} alt={g.group[lang]}>
-            <h3 className="font-display text-[16px] font-semibold text-ink">
-              {g.group[lang]}
-            </h3>
-            <div className="mt-4 flex flex-wrap gap-1.5">
-              {g.items.map((item) => (
-                <Chip key={item}>{item}</Chip>
-              ))}
-            </div>
-          </CardShell>
-        ))}
-      </div>
-    ),
+    panel: <SkillOrbit projects={projects} />,
   });
 
   return (
