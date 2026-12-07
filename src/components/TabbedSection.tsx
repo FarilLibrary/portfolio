@@ -12,6 +12,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import AuroraBackground, { type AuroraVariant } from "./AuroraBackground";
+import { useTabCardsPop } from "@/hooks/useTabCardsPop";
 
 export type TabDef = { id: string; label: string; panel: ReactNode };
 
@@ -45,7 +46,7 @@ export function CardShell({
   return (
     <article
       data-card
-      className="group h-full rounded-[17px] bg-[linear-gradient(135deg,#7dd3fc,#3b4a63_70%)] p-[1.5px] shadow-[0_12px_30px_rgba(0,0,0,0.35)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(0,0,0,0.45),0_0_28px_rgba(125,211,252,0.25)] motion-reduce:transform-none"
+      className="group h-full rounded-transition-[translate,box-shadow] duration-300[17px] bg-[linear-gradient(135deg,#7dd3fc,#3b4a63_70%)] p-[1.5px] shadow-[0_12px_30px_rgba(0,0,0,0.35)]  hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(0,0,0,0.45),0_0_28px_rgba(125,211,252,0.25)] motion-reduce:transform-none"
     >
       <div className="flex h-full flex-col rounded-[15.5px] bg-linear-to-b from-white to-[#EAF2FF] p-2">
         {image && (
@@ -86,11 +87,9 @@ export default function TabbedSection({
   const root = useRef<HTMLElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
-  const mounted = useRef(false);
   const [active, setActive] = useState(tabs[0]?.id);
-
-
   const current = tabs.find((t) => t.id === active) ?? tabs[0];
+  useTabCardsPop(panelRef, current?.id, tabs.map((t) => t.id));
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -130,29 +129,6 @@ export default function TabbedSection({
   
       return () => ctx.revert();
     }, []);
-
-
-  useEffect(() => {
-    if (!mounted.current) {
-      mounted.current = true;
-      return;
-    }
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const el = panelRef.current;
-    if (!el) return;
-    gsap.fromTo(
-      el.querySelectorAll("[data-card]"),
-      { opacity: 0, y: 16 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.5,
-        ease: "power2.out",
-        stagger: 0.06,
-        clearProps: "opacity,transform",
-      }
-    );
-  }, [current?.id]);
 
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     if (!current) return;

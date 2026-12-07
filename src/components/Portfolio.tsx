@@ -11,7 +11,7 @@ import TechChip from "./TechChip";
 import ProjectDetail from "./ProjectDetail";
 import SkillOrbit from "./SkillOrbit";
 
-const MAX_PROJECTS = 6; // sisanya lewat tombol "Lihat semua" (/projects)
+const MAX_PROJECTS = 6; 
 
 function ProjectCard({ p, lang }: { p: Project; lang: "en" | "id" }) {
   const [open, setOpen] = useState(false);
