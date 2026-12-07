@@ -13,7 +13,8 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import gsap from "gsap";
 import type { JourneyItem } from "@/data/content";
-import { Badge, Chip } from "./TabbedSection";
+import { Badge } from "./TabbedSection";
+import TechChip from "./TechChip";
 
 type Lang = "en" | "id";
 
@@ -380,8 +381,7 @@ export default function JourneyDetail({
                 <SectionTitle>{labels.technologies}</SectionTitle>
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {tech.map((x) => (
-                    <Chip key={x}>{x}</Chip>
-                  ))}
+                    <TechChip key={x} name={x} />                  ))}
                 </div>
               </div>
             )}

@@ -13,6 +13,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import AuroraBackground, { type AuroraVariant } from "./AuroraBackground";
 import { useTabCardsPop } from "@/hooks/useTabCardsPop";
+import { useCardTilt } from "@/hooks/useCardTilt";
 
 export type TabDef = { id: string; label: string; panel: ReactNode };
 
@@ -46,9 +47,12 @@ export function CardShell({
   return (
     <article
       data-card
-      className="group h-full rounded-transition-[translate,box-shadow] duration-300[17px] bg-[linear-gradient(135deg,#7dd3fc,#3b4a63_70%)] p-[1.5px] shadow-[0_12px_30px_rgba(0,0,0,0.35)]  hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(0,0,0,0.45),0_0_28px_rgba(125,211,252,0.25)] motion-reduce:transform-none"
-    >
-      <div className="flex h-full flex-col rounded-[15.5px] bg-linear-to-b from-white to-[#EAF2FF] p-2">
+      className="group h-full rounded-[17px] overflow-hidden bg-[linear-gradient(135deg,#7dd3fc,#3b4a63_70%)] p-[1.5px] shadow-[0_12px_30px_rgba(0,0,0,0.35)] transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(0,0,0,0.45),0_0_28px_rgba(125,211,252,0.25)] [transform-style:preserve-3d] motion-reduce:transform-none"    >
+      <div className="flex h-full flex-col rounded-[15.5px] relative bg-linear-to-b from-white to-[#EAF2FF] p-2">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10 rounded-[15.5px] opacity-0 transition-opacity duration-300 group-hover:opacity-100 bg-[radial-gradient(260px_circle_at_var(--mx,50%)_var(--my,50%),rgba(125,211,252,0.28),transparent_70%)]"
+          />
         {image && (
           <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-card">
             <Image
@@ -90,6 +94,7 @@ export default function TabbedSection({
   const [active, setActive] = useState(tabs[0]?.id);
   const current = tabs.find((t) => t.id === active) ?? tabs[0];
   useTabCardsPop(panelRef, current?.id, tabs.map((t) => t.id));
+  useCardTilt(panelRef);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);

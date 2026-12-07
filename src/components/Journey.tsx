@@ -4,13 +4,12 @@ import { useState } from "react";
 import { journey, type JourneyCategory, type JourneyItem } from "@/data/content";
 import { useLang } from "@/lib/i18n";
 import { dict } from "@/data/dictionary";
-import TabbedSection, { Badge, CardShell, Chip, type TabDef } from "./TabbedSection";
+import TabbedSection, { Badge, CardShell, type TabDef } from "./TabbedSection";
 import JourneyDetail from "./JourneyDetail";
+import TechChip from "./TechChip";
 
-// Urutan tab. Tab yang datanya kosong otomatis tidak ditampilkan.
 const order: JourneyCategory[] = ["work", "education", "certification", "organization"];
 
-// Tombol "Lihat detail" hanya muncul kalau ada isi detail (more) atau gambar
 const hasDetail = (it: JourneyItem) => Boolean(it.more || it.image);
 
 function JourneyCard({
@@ -62,8 +61,7 @@ function JourneyCard({
       {item.tags && item.tags.length > 0 && (
         <div className="mt-4 flex flex-wrap gap-1.5">
           {item.tags.map((t) => (
-            <Chip key={t}>{t}</Chip>
-          ))}
+            <TechChip key={t} name={t} />          ))}
         </div>
       )}
 

@@ -354,172 +354,484 @@ export const journey: JourneyItem[] = [
       // gallery: ["/organisasi/himatifta-2.jpg"],
     },
   },
-
-
+  
   {
     category: "certification",
-    badge: { en: "Web", id: "Web" },
-    period: { en: "2025", id: "2025" }, 
-    title: { en: "Web Application Development", id: "Web Application Development" },
+    badge: { en: "Web Development", id: "Web Development" },
+    period: { en: "2025", id: "2025" },
+    title: {
+      en: "Web Application Development",
+      id: "Web Application Development"
+    },
     place: "Dbimbing",
     image: "/sertif/dibimbing.jpg",
-    imageFit: "contain", 
+    imageFit: "contain",
     detail: {
-      en: "One or two sentences about what the program covered.",
-      id: "Satu-dua kalimat tentang apa yang dipelajari di program ini.",
+      en: "Completed a four-day online web development program covering HTML, CSS, and JavaScript. The program concluded with a personal portfolio website project as a final requirement for certificate completion.",
+      id: "Menyelesaikan program pembelajaran pengembangan web secara daring selama empat hari dengan materi HTML, CSS, dan JavaScript. Program diakhiri dengan pembuatan website portofolio pribadi sebagai persyaratan untuk memperoleh sertifikat."
     },
-    tags: ["HTML", "CSS", "Web Dev"], 
+    tags: ["HTML", "CSS", "JavaScript"],
     more: {
       facts: [
-        { label: { en: "Issued by", id: "Penerbit" }, value: { en: "Dbimbing", id: "Dbimbing" } },
-        { label: { en: "Issued", id: "Diterbitkan" }, value: { en: "Jun 2025", id: "Jun 2025" } },
+        {
+          label: { en: "Issued by", id: "Penerbit" },
+          value: { en: "Dbimbing", id: "Dbimbing" }
+        },
+        {
+          label: { en: "Issued", id: "Diterbitkan" },
+          value: { en: "2025", id: "2025" }
+        },
+        {
+          label: { en: "Duration", id: "Durasi" },
+          value: { en: "4 Days", id: "4 Hari" }
+        },
+        {
+          label: { en: "Learning Method", id: "Metode Pembelajaran" },
+          value: { en: "Online", id: "Daring" }
+        }
       ],
       sections: [
         {
-          title: { en: "About the program", id: "Tentang Program" },
+          title: { en: "About the Program", id: "Tentang Program" },
           style: "text",
-          items: [{ en: "...", id: "..." }],
+          items: [
+            {
+              en: "This program introduced the fundamentals of web development using HTML, CSS, and JavaScript. Conducted online over four days, the learning sessions focused on understanding webpage structure, styling, and implementing basic interactivity using JavaScript.",
+              id: "Program ini memberikan pembelajaran dasar mengenai pengembangan website menggunakan HTML, CSS, dan JavaScript. Dilaksanakan secara daring selama empat hari, kegiatan pembelajaran berfokus pada pemahaman struktur halaman web, pengaturan tampilan, serta penerapan interaktivitas dasar menggunakan JavaScript."
+            },
+            {
+              en: "At the end of the program, participants were assigned a final project to build a personal portfolio website, applying the concepts learned throughout the sessions as a requirement for completing the program and receiving the certificate.",
+              id: "Pada akhir program, peserta diberikan tugas akhir berupa pembuatan website portofolio pribadi dengan menerapkan materi yang telah dipelajari selama pembelajaran. Proyek tersebut menjadi salah satu persyaratan untuk menyelesaikan program dan memperoleh sertifikat."
+            }
+          ]
         },
         {
-          title: { en: "Skills covered", id: "Kompetensi" },
-          items: [{ en: "...", id: "..." }],
+          title: { en: "Skills Covered", id: "Kompetensi yang Dipelajari" },
+          items: [
+            {
+              en: "HTML – Understanding webpage structure and semantic elements.",
+              id: "HTML – Memahami struktur halaman web dan penggunaan elemen HTML."
+            },
+            {
+              en: "CSS – Applying styles, layouts, and visual presentation to webpages.",
+              id: "CSS – Menerapkan styling, layout, dan pengaturan tampilan halaman web."
+            },
+            {
+              en: "JavaScript – Implementing basic interactivity and website functionality.",
+              id: "JavaScript – Menerapkan interaktivitas dasar dan fungsionalitas website."
+            },
+            {
+              en: "Web Development – Understanding the fundamentals of building websites.",
+              id: "Web Development – Memahami dasar-dasar proses pengembangan website."
+            }
+          ]
         },
         {
-          title: { en: "Final project", id: "Project Akhir" },
+          title: { en: "Final Project", id: "Proyek Akhir" },
           style: "text",
-          items: [{ en: "...", id: "..." }],
-        },
+          items: [
+            {
+              en: "Developed a personal portfolio website as the final project, applying HTML, CSS, and JavaScript concepts learned during the program. The project served as the final requirement for completing the learning program and obtaining the certificate.",
+              id: "Membuat website portofolio pribadi sebagai proyek akhir dengan menerapkan konsep HTML, CSS, dan JavaScript yang telah dipelajari selama program. Proyek ini menjadi persyaratan akhir untuk menyelesaikan program pembelajaran dan memperoleh sertifikat."
+            }
+          ]
+        }
       ],
-      tech: ["..."],
-       //gallery: ["/sertif/dbimbing-project-1.jpg"], 
-      links: 
-        [{ label: { en: "View certificate", id: "Lihat sertifikat" }, href: "/sertif/Sertif-Intern-Hompimpa-Faril.pdf" }     
-        ],
-    },
+      tech: ["HTML", "CSS", "JavaScript"],
+      links: [
+        {
+          label: { en: "View Certificate", id: "Lihat Sertifikat" },
+          href: "/sertif/dibimbing.jpg"
+        }
+      ]
+    }
   },
+
   {
     category: "certification",
-    badge: { en: "Web", id: "Web" },
-    period: { en: "", id: "" }, 
-    title: { en: "Data Analyst", id: "Analisis Data" },
+    badge: { en: "Data Analytics", id: "Data Analytics" },
+    period: {
+      en: "Sep 13, 2026 – Sep 13, 2027",
+      id: "13 Sep 2026 – 13 Sep 2027"
+    },
+    title: {
+      en: "Data Analyst",
+      id: "Data Analyst"
+    },
     place: "KarirNex",
     image: "/sertif/karirnex.jpg",
-    imageFit: "contain", 
+    imageFit: "contain",
     detail: {
-      en: "One or two sentences about what the program covered.",
-      id: "Satu-dua kalimat tentang apa yang dipelajari di program ini.",
+      en: "Completed a four-day online data analytics program covering data collection, data entry, data processing, SQL querying, and data visualization using Microsoft Excel, Google Colab, SQL, and Power BI. The program included daily assignments and a final quiz to assess understanding of the learning materials.",
+      id: "Menyelesaikan program pembelajaran data analytics selama empat hari yang mencakup pengumpulan, input, pemilihan, dan pengolahan data, penggunaan SQL, serta visualisasi data menggunakan Microsoft Excel, Google Colab, SQL, dan Power BI. Program dilengkapi tugas harian dan kuis akhir untuk mengukur pemahaman terhadap materi."
     },
-    tags: ["Excel", "Power BI", "Google Biquery"], 
+    tags: ["Excel", "Google Colab", "SQL", "Power BI"],
     more: {
       facts: [
-        { label: { en: "Issued by", id: "Penerbit" }, value: { en: "Dbimbing", id: "Dbimbing" } },
-        { label: { en: "Issued", id: "Diterbitkan" }, value: { en: "Jun 2025", id: "Jun 2025" } },
+        {
+          label: { en: "Issued by", id: "Penerbit" },
+          value: { en: "KarirNex", id: "KarirNex" }
+        },
+        {
+          label: { en: "Validity Period", id: "Masa Berlaku" },
+          value: {
+            en: "Sep 13, 2026 – Sep 13, 2027",
+            id: "13 September 2026 – 13 September 2027"
+          }
+        },
+        {
+          label: { en: "Duration", id: "Durasi Pembelajaran" },
+          value: { en: "4 Days", id: "4 Hari" }
+        },
+        {
+          label: { en: "Learning Method", id: "Metode Pembelajaran" },
+          value: { en: "Online", id: "Daring" }
+        },
+        {
+          label: { en: "Assessment", id: "Penilaian" },
+          value: {
+            en: "4 Assignments & 1 Quiz",
+            id: "4 Tugas & 1 Kuis"
+          }
+        }
       ],
       sections: [
         {
-          title: { en: "About the program", id: "Tentang Program" },
+          title: { en: "About the Program", id: "Tentang Program" },
           style: "text",
-          items: [{ en: "...", id: "..." }],
+          items: [
+            {
+              en: "This program introduced the fundamentals of data analytics and data entry through a four-day online learning experience. Each day focused on a different tool and its application in handling, organizing, processing, and analyzing data.",
+              id: "Program ini memberikan pembelajaran dasar mengenai data analytics dan data entry melalui kegiatan pembelajaran daring selama empat hari. Setiap harinya berfokus pada penggunaan tools yang berbeda serta penerapannya dalam mengelola, menyusun, mengolah, dan menganalisis data."
+            },
+            {
+              en: "Throughout the program, participants completed daily assignments based on the materials covered. The learning process concluded with a quiz designed to evaluate participants' understanding of the topics and tools introduced during the four-day program.",
+              id: "Selama program berlangsung, peserta diberikan tugas setiap hari berdasarkan materi yang telah dipelajari. Rangkaian pembelajaran kemudian diakhiri dengan kuis untuk mengevaluasi pemahaman peserta terhadap seluruh materi dan tools yang diperkenalkan selama empat hari."
+            }
+          ]
         },
         {
-          title: { en: "Skills covered", id: "Kompetensi" },
-          items: [{ en: "...", id: "..." }],
+          title: { en: "Learning Activities", id: "Rangkaian Pembelajaran" },
+          items: [
+            {
+              en: "Day 1 – Microsoft Excel: Learned to work with spreadsheets, organize datasets, sort information, and perform basic data management tasks.",
+              id: "Hari 1 – Microsoft Excel: Mempelajari penggunaan spreadsheet untuk mengelola data, menyusun dataset, melakukan pengurutan informasi, dan menjalankan pengelolaan data dasar."
+            },
+            {
+              en: "Day 2 – Google Colab: Explored a notebook-based environment for working with data and practicing data processing activities.",
+              id: "Hari 2 – Google Colab: Mengenal lingkungan kerja berbasis notebook untuk mengelola data dan mempraktikkan proses pengolahan data."
+            },
+            {
+              en: "Day 3 – SQL: Learned the fundamentals of querying databases, retrieving information, filtering records, and organizing data using SQL queries.",
+              id: "Hari 3 – SQL: Mempelajari dasar penggunaan query database, mengambil informasi, melakukan penyaringan data, dan mengelola data menggunakan perintah SQL."
+            },
+            {
+              en: "Day 4 – Power BI: Explored data visualization and the presentation of information through reports and interactive dashboards.",
+              id: "Hari 4 – Power BI: Mempelajari visualisasi data serta penyajian informasi melalui laporan dan dashboard interaktif."
+            }
+          ]
         },
         {
-          title: { en: "Final project", id: "Project Akhir" },
-          style: "text",
-          items: [{ en: "...", id: "..." }],
+          title: { en: "Skills Covered", id: "Kompetensi yang Dipelajari" },
+          items: [
+            {
+              en: "Data Collection & Entry – Finding, gathering, and entering relevant data.",
+              id: "Data Collection & Entry – Mencari, mengumpulkan, dan memasukkan data yang relevan."
+            },
+            {
+              en: "Data Organization – Selecting, sorting, and organizing datasets.",
+              id: "Data Organization – Memilih, menyortir, dan menyusun dataset."
+            },
+            {
+              en: "Data Processing – Practicing basic data handling and processing workflows.",
+              id: "Data Processing – Mempraktikkan proses dasar pengelolaan dan pengolahan data."
+            },
+            {
+              en: "Database Querying – Retrieving and filtering data using SQL.",
+              id: "Database Querying – Mengambil dan menyaring data menggunakan SQL."
+            },
+            {
+              en: "Data Visualization – Presenting data through visual reports and dashboards.",
+              id: "Data Visualization – Menyajikan data melalui laporan visual dan dashboard."
+            }
+          ]
         },
+        {
+          title: { en: "Assignments & Assessment", id: "Tugas & Penilaian" },
+          style: "text",
+          items: [
+            {
+              en: "Completed four daily assignments, with each task corresponding to the learning materials and tools introduced throughout the program.",
+              id: "Menyelesaikan empat tugas harian yang masing-masing disesuaikan dengan materi dan tools yang dipelajari selama program berlangsung."
+            },
+            {
+              en: "Completed one final quiz as an assessment to measure understanding of the materials covered across all four learning sessions.",
+              id: "Mengerjakan satu kuis akhir sebagai bentuk penilaian untuk mengukur pemahaman terhadap materi yang telah dipelajari selama empat sesi pembelajaran."
+            }
+          ]
+        }
       ],
-      tech: ["..."],
-       //gallery: ["/sertif/karirnex-project-1.jpg"], 
-      links: 
-        [{ label: { en: "View certificate", id: "Lihat sertifikat" }, href: "/sertif/Sertif-Intern-Hompimpa-Faril.pdf" }     
-        ],
-    },
+      tech: ["Microsoft Excel", "Google Colab", "SQL", "Power BI"],
+      links: [
+        {
+          label: { en: "View Certificate", id: "Lihat Sertifikat" },
+          href: "/sertif/karirnex.jpg"
+        }
+      ]
+    }
   },
-  {
-    category: "certification",
-    badge: { en: "Web", id: "Web" },
-    period: { en: "", id: "" }, 
-    title: { en: "Test English", id: "Test Inggris" },
-    place: "English Score : British Council",
-    image: "/sertif/toefl.jpg",
-    imageFit: "contain", 
-    detail: {
-      en: "One or two sentences about what the program covered.",
-      id: "Satu-dua kalimat tentang apa yang dipelajari di program ini.",
-    },
-    tags: ["English Languange"], 
-    more: {
-      facts: [
-        { label: { en: "Issued by", id: "Penerbit" }, value: { en: "Dbimbing", id: "Dbimbing" } },
-        { label: { en: "Issued", id: "Diterbitkan" }, value: { en: "Jun 2025", id: "Jun 2025" } },
-      ],
-      sections: [
-        {
-          title: { en: "About the program", id: "Tentang Program" },
-          style: "text",
-          items: [{ en: "...", id: "..." }],
-        },
-        {
-          title: { en: "Skills covered", id: "Kompetensi" },
-          items: [{ en: "...", id: "..." }],
-        },
-        {
-          title: { en: "Final project", id: "Project Akhir" },
-          style: "text",
-          items: [{ en: "...", id: "..." }],
-        },
-      ],
-      tech: ["..."],
-       //gallery: ["/sertif/toefl-project-1.jpg"], 
-      links: 
-        [{ label: { en: "View certificate", id: "Lihat sertifikat" }, href: "/sertif/Sertif-Intern-Hompimpa-Faril.pdf" }     
-        ],
-    },
+  
+  
+{
+  category: "certification",
+  badge: {
+    en: "English Proficiency",
+    id: "Kemampuan Bahasa Inggris",
   },
-  {
-    category: "certification",
-    badge: { en: "Web", id: "Web" },
-    period: { en: "", id: "" }, 
-    title: { en: "BNSP", id: "BNSP" },
-    place: "LSP BNSP",
-    image: "/sertif/lsp.jpg",
-    imageFit: "contain", 
-    detail: {
-      en: "One or two sentences about what the program covered.",
-      id: "Satu-dua kalimat tentang apa yang dipelajari di program ini.",
-    },
-    tags: ["HTML", "CSS", "Laravel", "ReactJs", "TextScript"], 
-    more: {
-      facts: [
-        { label: { en: "Issued by", id: "Penerbit" }, value: { en: "Dbimbing", id: "Dbimbing" } },
-        { label: { en: "Issued", id: "Diterbitkan" }, value: { en: "Jun 2025", id: "Jun 2025" } },
-      ],
-      sections: [
-        {
-          title: { en: "About the program", id: "Tentang Program" },
-          style: "text",
-          items: [{ en: "...", id: "..." }],
-        },
-        {
-          title: { en: "Skills covered", id: "Kompetensi" },
-          items: [{ en: "...", id: "..." }],
-        },
-        {
-          title: { en: "Final project", id: "Project Akhir" },
-          style: "text",
-          items: [{ en: "...", id: "..." }],
-        },
-      ],
-      tech: ["..."],
-       //gallery: ["/sertif/BNSP-project-1.jpg"], 
-      links: 
-        [{ label: { en: "View certificate", id: "Lihat sertifikat" }, href: "/sertif/Sertif-Intern-Hompimpa-Faril.pdf" }     
-        ],
-    },
+  period: {
+    en: "Since Jun 13, 2026",
+    id: "Sejak 13 Juni 2026",
   },
+  title: {
+    en: "English Proficiency Test",
+    id: "Tes Kemampuan Bahasa Inggris",
+  },
+  place: "EnglishScore – British Council",
+  image: "/sertif/toefl.jpg",
+  detail: {
+    en: "Completed an English proficiency assessment through EnglishScore by the British Council. The test was taken three times over three days, with the highest score selected for the certificate application. The assessment covered Listening, Reading, and Structure and Written Expression.",
+    id: "Mengikuti tes kemampuan bahasa Inggris melalui EnglishScore dari British Council. Tes dilakukan sebanyak tiga kali selama tiga hari, dengan hasil nilai tertinggi dipilih untuk pengajuan sertifikat. Materi tes mencakup Listening, Reading, serta Structure and Written Expression.",
+  },
+  tags: [
+    "English Proficiency",
+    "Listening",
+    "Reading",
+    "Grammar",
+  ],
+  more: {
+    summary: {
+      en: "An English language assessment designed to evaluate listening comprehension, reading ability, and grammatical understanding through multiple test attempts.",
+      id: "Tes kemampuan bahasa Inggris yang bertujuan mengevaluasi pemahaman mendengarkan, kemampuan membaca, dan pemahaman tata bahasa melalui beberapa kali percobaan.",
+    },
+    facts: [
+      {
+        label: { en: "Issued by", id: "Penerbit" },
+        value: {
+          en: "British Council – EnglishScore",
+          id: "British Council – EnglishScore",
+        },
+      },
+      {
+        label: { en: "Valid Since", id: "Berlaku Sejak" },
+        value: {
+          en: "June 13, 2026",
+          id: "13 Juni 2026",
+        },
+      },
+      {
+        label: {
+          en: "English Proficiency Level",
+          id: "Tingkat Kemampuan Bahasa Inggris",
+        },
+        value: {
+          en: "Intermediate",
+          id: "Menengah (Intermediate)",
+        },
+      },
+      {
+        label: { en: "Test Attempts", id: "Jumlah Percobaan" },
+        value: {
+          en: "3 Attempts over 3 Days",
+          id: "3 Kali dalam 3 Hari",
+        },
+      },
+      {
+        label: { en: "Score Selection", id: "Pemilihan Nilai" },
+        value: {
+          en: "Highest Score Selected",
+          id: "Menggunakan Nilai Tertinggi",
+        },
+      },
+    ],
+    sections: [
+      {
+        title: { en: "About the Assessment", id: "Tentang Tes" },
+        items: [
+          {
+            en: "Completed an English proficiency test provided through the British Council's EnglishScore platform.",
+            id: "Mengikuti tes kemampuan bahasa Inggris melalui platform EnglishScore yang disediakan oleh British Council.",
+          },
+          {
+            en: "The assessment was completed in three separate attempts over three days.",
+            id: "Tes dilaksanakan melalui tiga kali percobaan dalam tiga hari yang berbeda.",
+          },
+          {
+            en: "The highest result from the three attempts was selected for the certificate application.",
+            id: "Hasil dengan nilai tertinggi dari ketiga percobaan dipilih untuk pengajuan sertifikat.",
+          },
+        ],
+      },
+      {
+        title: { en: "Assessment Components", id: "Komponen Penilaian" },
+        items: [
+          {
+            en: "Listening – Evaluating the ability to understand spoken English.",
+            id: "Listening – Mengukur kemampuan memahami percakapan atau informasi dalam bahasa Inggris.",
+          },
+          {
+            en: "Reading – Evaluating reading comprehension and understanding of written English.",
+            id: "Reading – Mengukur pemahaman terhadap teks dan informasi tertulis dalam bahasa Inggris.",
+          },
+          {
+            en: "Structure and Written Expression – Evaluating grammatical knowledge and the correct use of English sentence structures.",
+            id: "Structure and Written Expression – Mengukur pemahaman tata bahasa serta penggunaan struktur kalimat bahasa Inggris yang tepat.",
+          },
+        ],
+      },
+    ],
+    tech: ["EnglishScore", "British Council"],
+    links: [
+      {
+        label: { en: "View Certificate", id: "Lihat Sertifikat" },
+        href: "/sertif/toefl.jpg",
+      },
+    ],
+  },
+},
+
+ 
+{
+  category: "certification",
+  badge: {
+    en: "Professional Certification",
+    id: "Sertifikasi Profesional",
+  },
+  period: {
+    en: "May 25, 2026 – May 25, 2029",
+    id: "25 Mei 2026 – 25 Mei 2029",
+  },
+  title: {
+    en: "Junior Web Programmer",
+    id: "Junior Web Programmer",
+  },
+  place: "LSP UNTAG Surabaya – BNSP",
+  image: "/sertif/lsp.jpg",
+  detail: {
+    en: "Achieved the Junior Web Programmer competency certification through a professional assessment conducted by LSP UNTAG Surabaya under the authority of BNSP. The assessment involved developing a personal portfolio using Laravel and React.js, completing written competency tests, performing live coding modifications, and answering technical questions related to web development and troubleshooting.",
+    id: "Memperoleh sertifikasi kompetensi Junior Web Programmer melalui asesmen profesional yang diselenggarakan oleh LSP UNTAG Surabaya di bawah kewenangan BNSP. Proses asesmen meliputi pembuatan portofolio pribadi menggunakan Laravel dan React.js, pengerjaan tes tertulis kompetensi, praktik live coding dengan melakukan modifikasi kode, serta menjawab pertanyaan teknis seputar pengembangan web dan troubleshooting.",
+  },
+  tags: [
+    "Laravel",
+    "React.js",
+    "Web Development",
+    "Live Coding",
+    "Troubleshooting",
+  ],
+  more: {
+    summary: {
+      en: "A professional competency certification that evaluates practical and theoretical knowledge in web programming through portfolio development, written assessments, live coding, and technical interviews.",
+      id: "Sertifikasi kompetensi profesional yang mengevaluasi pengetahuan teori dan praktik dalam pemrograman web melalui pembuatan portofolio, tes tertulis, live coding, dan wawancara teknis.",
+    },
+    facts: [
+      {
+        label: { en: "Certification Authority", id: "Badan Sertifikasi" },
+        value: {
+          en: "Badan Nasional Sertifikasi Profesi (BNSP)",
+          id: "Badan Nasional Sertifikasi Profesi (BNSP)",
+        },
+      },
+      {
+        label: { en: "Assessment Agency", id: "Lembaga Sertifikasi" },
+        value: {
+          en: "LSP UNTAG Surabaya",
+          id: "LSP UNTAG Surabaya",
+        },
+      },
+      {
+        label: { en: "Qualification", id: "Kualifikasi" },
+        value: {
+          en: "Junior Web Programmer",
+          id: "Junior Web Programmer",
+        },
+      },
+      {
+        label: { en: "Issued Date", id: "Tanggal Penerbitan" },
+        value: {
+          en: "May 25, 2026",
+          id: "25 Mei 2026",
+        },
+      },
+      {
+        label: { en: "Validity Period", id: "Masa Berlaku" },
+        value: {
+          en: "3 Years (Until May 25, 2029)",
+          id: "3 Tahun (Hingga 25 Mei 2029)",
+        },
+      },
+    ],
+    sections: [
+      {
+        title: { en: "Portfolio Preparation", id: "Persiapan Portofolio" },
+        items: [
+          {
+            en: "Developed a personal web development portfolio as a prerequisite for the competency assessment.",
+            id: "Membangun portofolio pribadi di bidang pengembangan web sebagai salah satu persyaratan sebelum mengikuti asesmen kompetensi.",
+          },
+          {
+            en: "Used Laravel and React.js to demonstrate practical web development skills.",
+            id: "Menggunakan Laravel dan React.js untuk menunjukkan kemampuan dalam pengembangan aplikasi web.",
+          },
+        ],
+      },
+      {
+        title: { en: "Written Competency Assessment", id: "Tes Kompetensi Tertulis" },
+        items: [
+          {
+            en: "Reviewed learning modules and reference materials before completing the assessment.",
+            id: "Mempelajari beberapa modul dan materi referensi sebelum mengerjakan tes asesmen.",
+          },
+          {
+            en: "Completed two assessment tests to evaluate knowledge and understanding of web development concepts.",
+            id: "Mengerjakan dua tes asesmen untuk mengevaluasi pengetahuan dan pemahaman mengenai konsep pengembangan web.",
+          },
+        ],
+      },
+      {
+        title: { en: "Live Coding Assessment", id: "Asesmen Live Coding" },
+        items: [
+          {
+            en: "Performed live code modifications on selected parts of the previously developed portfolio.",
+            id: "Melakukan perubahan kode secara langsung pada beberapa bagian portofolio yang telah dibuat sebelumnya.",
+          },
+          {
+            en: "Demonstrated the ability to understand existing code and implement requested changes.",
+            id: "Menunjukkan kemampuan memahami kode yang sudah ada dan menerapkan perubahan sesuai instruksi asesor.",
+          },
+        ],
+      },
+      {
+        title: { en: "Technical Interview", id: "Wawancara Teknis" },
+        items: [
+          {
+            en: "Answered technical questions related to web development practices and problem-solving.",
+            id: "Menjawab pertanyaan teknis seputar praktik pengembangan web dan penyelesaian masalah.",
+          },
+          {
+            en: "Explained a troubleshooting approach by first diagnosing the source of an error, reviewing file names, and examining problems or application logs before determining a solution.",
+            id: "Menjelaskan pendekatan troubleshooting dengan terlebih dahulu mendiagnosis sumber kesalahan, memeriksa penamaan file, serta meninjau masalah atau log aplikasi sebelum menentukan solusi.",
+          },
+        ],
+      },
+    ],
+    tech: ["Laravel", "React.js"],
+    links: [
+      {
+        label: { en: "View Certificate", id: "Lihat Sertifikat" },
+        href: "/sertif/lsp.jpg",
+      },
+    ],
+  },
+},
 ];
 
 
