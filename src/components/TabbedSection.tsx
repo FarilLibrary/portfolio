@@ -3,6 +3,7 @@
 import {
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
   type KeyboardEvent,
@@ -14,6 +15,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import AuroraBackground, { type AuroraVariant } from "./AuroraBackground";
 import { useTabCardsPop } from "@/hooks/useTabCardsPop";
 import { useCardTilt } from "@/hooks/useCardTilt";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 export type TabDef = { id: string; label: string; panel: ReactNode };
 
@@ -41,18 +43,19 @@ export function CardShell({
 }: {
   image?: string;
   alt: string;
-  fit?: "cover" | "contain"; 
+  fit?: "cover" | "contain";
   children: ReactNode;
 }) {
   return (
     <article
       data-card
-      className="group h-full rounded-[17px] overflow-hidden bg-[linear-gradient(135deg,#7dd3fc,#3b4a63_70%)] p-[1.5px] shadow-[0_12px_30px_rgba(0,0,0,0.35)] transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(0,0,0,0.45),0_0_28px_rgba(125,211,252,0.25)] [transform-style:preserve-3d] motion-reduce:transform-none"    >
-      <div className="flex h-full flex-col rounded-[15.5px] relative bg-linear-to-b from-white to-[#EAF2FF] p-2">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 rounded-[15.5px] opacity-0 transition-opacity duration-300 group-hover:opacity-100 bg-[radial-gradient(260px_circle_at_var(--mx,50%)_var(--my,50%),rgba(125,211,252,0.28),transparent_70%)]"
-          />
+      className="group h-full rounded-[17px] overflow-hidden bg-[linear-gradient(135deg,#7dd3fc,#3b4a63_70%)] p-[1.5px] shadow-[0_12px_30px_rgba(0,0,0,0.35)] transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(0,0,0,0.45),0_0_28px_rgba(125,211,252,0.25)] [transform-style:preserve-3d] motion-reduce:transform-none"
+    >
+      <div className="relative flex h-full flex-col rounded-[15.5px] bg-linear-to-b from-white to-[#EAF2FF] p-2">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-10 rounded-[15.5px] opacity-0 transition-opacity duration-300 group-hover:opacity-100 bg-[radial-gradient(260px_circle_at_var(--mx,50%)_var(--my,50%),rgba(125,211,252,0.28),transparent_70%)]"
+        />
         {image && (
           <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-card">
             <Image
@@ -91,49 +94,36 @@ export default function TabbedSection({
   const root = useRef<HTMLElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const pillRef = useRef<HTMLSpanElement>(null);
+  const pillInit = useRef(true);
   const [active, setActive] = useState(tabs[0]?.id);
   const current = tabs.find((t) => t.id === active) ?? tabs[0];
+  const labelsKey = tabs.map((t) => t.label).join("|");
+
   useTabCardsPop(panelRef, current?.id, tabs.map((t) => t.id));
   useCardTilt(panelRef);
+  useScrollReveal(root, ".tb-head, [data-reveal]");
 
+  // Posisi trigger section di bawahnya bergeser saat tinggi panel berubah
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setTimeout(() => ScrollTrigger.refresh(), 700);
+    return () => clearTimeout(t);
+  }, [current?.id]);
 
-    const ctx = gsap.context(() => {
-      gsap
-        .timeline({
-          scrollTrigger: { trigger: root.current, start: "top 70%", once: true },
-        })
-        .fromTo(
-          ".tb-head",
-          { opacity: 0, y: 24 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.8,
-            ease: "power3.out",
-            stagger: 0.1,
-            clearProps: "opacity,transform",
-          }
-        )
-        .fromTo(
-          "[data-card]",
-          { opacity: 0, y: 28 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.7,
-            ease: "power2.out",
-            stagger: 0.07,
-            clearProps: "opacity,transform",
-          },
-          "-=0.4"
-        );
-      }, root);
-  
-      return () => ctx.revert();
-    }, []);
+  // Pill tab meluncur
+  useLayoutEffect(() => {
+    const btn = current ? tabRefs.current[current.id] : null;
+    const pill = pillRef.current;
+    if (!btn || !pill) return;
+    const to = { x: btn.offsetLeft, width: btn.offsetWidth };
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (pillInit.current || reduce) {
+      gsap.set(pill, to);
+      pillInit.current = false;
+    } else {
+      gsap.to(pill, { ...to, duration: 0.45, ease: "power3.out", overwrite: true });
+    }
+  }, [current?.id, labelsKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     if (!current) return;
@@ -176,8 +166,13 @@ export default function TabbedSection({
             role="tablist"
             aria-label={kicker}
             onKeyDown={onKey}
-            className="inline-flex gap-0.5 rounded-full border border-white/25 bg-white/10 p-1 backdrop-blur-md"
+            className="relative inline-flex gap-0.5 rounded-full border border-white/25 bg-white/10 p-1 backdrop-blur-md"
           >
+            <span
+              ref={pillRef}
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-1 left-0 top-1 rounded-full bg-white"
+            />
             {tabs.map((tab) => {
               const selected = tab.id === current.id;
               return (
@@ -192,10 +187,8 @@ export default function TabbedSection({
                   aria-controls={`${uid}-panel`}
                   tabIndex={selected ? 0 : -1}
                   onClick={() => setActive(tab.id)}
-                  className={`whitespace-nowrap rounded-full px-4 py-2 text-[13px] font-medium transition-colors duration-300 ${
-                    selected
-                      ? "bg-white text-[#0A1020]"
-                      : "text-white/70 hover:text-white"
+                  className={`relative z-10 whitespace-nowrap rounded-full px-4 py-2 text-[13px] font-medium transition-colors duration-300 ${
+                    selected ? "text-[#0A1020]" : "text-white/70 hover:text-white"
                   }`}
                 >
                   {tab.label}
@@ -207,6 +200,7 @@ export default function TabbedSection({
 
         <div
           ref={panelRef}
+          data-reveal
           role="tabpanel"
           id={`${uid}-panel`}
           aria-labelledby={`${uid}-tab-${current.id}`}

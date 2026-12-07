@@ -9,10 +9,10 @@ import AuroraBackground from "./AuroraBackground";
 import { contact } from "@/data/content";
 import { useLang } from "@/lib/i18n";
 import { dict } from "@/data/dictionary";
+import { sectionTrigger } from "@/lib/sectionTrigger";
 
-const CV_HREF = "/cv.pdf"; // sama dengan Hero: file di folder /public
+const CV_HREF = "/cv.pdf"; 
 
-// Ikon untuk tiap tautan sosial (berdasarkan label di content.ts)
 const iconFor = (label: string): IconType => {
   const l = label.toLowerCase();
   if (l.includes("github")) return FaGithub;
@@ -20,7 +20,6 @@ const iconFor = (label: string): IconType => {
   return FaLink;
 };
 
-// Siku charcoal di empat sudut card (sama seperti About)
 const brackets = [
   "origin-top-left left-4 top-4 rounded-tl-lg border-l-2 border-t-2",
   "origin-top-right right-4 top-4 rounded-tr-lg border-r-2 border-t-2",
@@ -61,8 +60,7 @@ export default function Contact() {
     const ctx = gsap.context(() => {
       gsap
         .timeline({
-          scrollTrigger: { trigger: root.current, start: "top 65%", once: true },
-        })
+          scrollTrigger: sectionTrigger(root.current),        })
         .fromTo(
           ".ct-card",
           { opacity: 0, y: 48, scale: 0.97 },

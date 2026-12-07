@@ -8,8 +8,8 @@ import { about } from "@/data/content";
 import { useLang } from "@/lib/i18n";
 import { dict } from "@/data/dictionary";
 import AuroraBackground from "./AuroraBackground";
+import { sectionTrigger } from "@/lib/sectionTrigger";
 
-// Ganti dengan 3 fotomu di public/about/ (rasio 4:5, di bawah ~200 KB per file)
 const PHOTOS = [
   { src: "/Kelulusan 2.jpg", alt: "Foto Faril 1", fit: "cover" },
   { src: "/photo_2.jpg", alt: "Foto Faril 2", fit: "contain" },
@@ -56,8 +56,7 @@ export default function AboutMe() {
       /* ================= Animasi masuk (saat di-scroll) ================= */
       gsap
         .timeline({
-          scrollTrigger: { trigger: root.current, start: "top 65%", once: true },
-        })
+          scrollTrigger: sectionTrigger(root.current),        })
         .fromTo(
           ".about-card",
           { opacity: 0, y: 48, scale: 0.97 },

@@ -4,14 +4,6 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-/*
-  Latar gelap Midnight Blue + Slate + Charcoal (keluarga Hero, About, Pengalaman).
-  Pakai di dalam <section className="relative overflow-hidden ...">:
-    <AuroraBackground variant="c" />
-  Animasi berhenti otomatis saat section keluar layar, dan mati penuh
-  untuk pengguna dengan prefers-reduced-motion.
-*/
-
 export type AuroraVariant = "a" | "b" | "c";
 
 const MESH: Record<AuroraVariant, string> = {
@@ -27,7 +19,6 @@ const MESH: Record<AuroraVariant, string> = {
     "radial-gradient(at 20% 90%, #1a2f66 0px, transparent 50%)," +
     "radial-gradient(at 90% 85%, #3b4a63 0px, transparent 50%)," +
     "radial-gradient(at 50% 45%, #1d2740 0px, transparent 60%)",
-  // c: cahaya dari bawah tengah, cocok untuk penutup halaman
   c:
     "radial-gradient(at 50% 100%, #1b2f6b 0px, transparent 55%)," +
     "radial-gradient(at 12% 8%, #2b3442 0px, transparent 50%)," +
@@ -35,7 +26,6 @@ const MESH: Record<AuroraVariant, string> = {
     "radial-gradient(at 50% 40%, #1d2740 0px, transparent 60%)",
 };
 
-// Kelas Tailwind harus ditulis utuh (tidak boleh digabung dinamis)
 const ORBS: Record<AuroraVariant, string[]> = {
   a: [
     "-left-32 -top-24 h-[30rem] w-[30rem] from-blue-700/40 to-indigo-900/30",
@@ -69,7 +59,6 @@ const BUBBLES: Record<AuroraVariant, { left: string; top: string; size: number }
   ],
 };
 
-// Titik berkedip: nilai tetap (bukan acak) supaya server dan browser sama
 const particleColors = ["bg-white", "bg-sky-300", "bg-blue-200", "bg-slate-300"];
 const makeParticles = (off: number) =>
   Array.from({ length: 14 }, (_, i) => ({
@@ -112,7 +101,6 @@ export default function AuroraBackground({
       };
       const loop = { ease: "sine.inOut", yoyo: true, repeat: -1 };
 
-      // Orb besar: mengambang diagonal
       gsap.utils.toArray<HTMLElement>(".ab-orb").forEach((el) => {
         loops.push(
           desync(
@@ -127,7 +115,6 @@ export default function AuroraBackground({
         );
       });
 
-      // Glass bubble: hanya di layar lebar
       if (window.matchMedia("(min-width: 768px)").matches) {
         gsap.utils.toArray<HTMLElement>(".ab-bubble").forEach((el) => {
           loops.push(
@@ -144,7 +131,6 @@ export default function AuroraBackground({
         });
       }
 
-      // Titik: drift pelan + kedip
       gsap.utils.toArray<HTMLElement>(".ab-particle").forEach((el, i) => {
         loops.push(
           desync(
@@ -159,7 +145,14 @@ export default function AuroraBackground({
         );
       });
 
-      // Hemat tenaga: jeda semua animasi saat section tidak terlihat
+      const scrub = { trigger: section, start: "top bottom", end: "bottom top", scrub: true };
+      gsap.utils.toArray<HTMLElement>(".ab-orb").forEach((el, i) => {
+        gsap.to(el, { yPercent: i % 2 ? -18 : 18, ease: "none", scrollTrigger: scrub });
+      });
+      gsap.utils.toArray<HTMLElement>(".ab-bubble").forEach((el, i) => {
+        gsap.to(el, { yPercent: i % 2 ? -60 : 45, ease: "none", scrollTrigger: scrub });
+      });
+
       const st = ScrollTrigger.create({
         trigger: section,
         start: "top bottom",
@@ -171,7 +164,6 @@ export default function AuroraBackground({
     }, host);
 
     return () => ctx.revert();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
@@ -216,6 +208,13 @@ export default function AuroraBackground({
           }}
         />
       ))}
+      <div
+        className="absolute inset-0 opacity-[0.07] mix-blend-overlay"
+        style={{
+          backgroundImage:
+            "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")",
+      }}
+    />
       {divider && (
         <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-white/25 to-transparent" />
         )}

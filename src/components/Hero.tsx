@@ -10,6 +10,7 @@ import { contact } from "@/data/content";
 import AuroraBackground from "./AuroraBackground";
 import ProfileCard from "./ProfileCard";
 import { useIntroPhase } from "@/lib/intro";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const PROFILE_SRC = "/photo-profile.png"; 
 const CV_HREF = "/cv.pdf";
@@ -173,11 +174,11 @@ export default function Hero() {
 
   useEffect(() => {
     if (!ready || !started) return;
+    gsap.registerPlugin(ScrollTrigger);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const ctx = gsap.context(() => {
-      /* ================= Animasi masuk ================= */
-      gsap.fromTo(
+      const brk = gsap.fromTo(
         ".corner-bracket",
         { opacity: 0, scale: 0.5 },
         {
@@ -190,7 +191,7 @@ export default function Hero() {
         }
       );
 
-      gsap
+        const intro = gsap
         .timeline({ delay: 0.5 })
         .fromTo(
           ".status-badge",
@@ -228,8 +229,17 @@ export default function Hero() {
           "-=1.2"
         );
 
-
-/* ================= Animasi latar ================= */
+        // Reset saat Hero keluar layar, main lagi (tanpa delay) saat kembali
+        ScrollTrigger.create({
+          trigger: root.current,
+          start: "top 40%",
+          end: "bottom 15%",
+          onLeave: () => { intro.pause(0); brk.pause(0); },
+          onEnterBack: () => {
+            intro.delay(0).restart();
+            brk.delay(0).restart();
+          },
+        });
 
         const desync = (tw: gsap.core.Tween) => {
           tw.progress(gsap.utils.random(0, 1));
